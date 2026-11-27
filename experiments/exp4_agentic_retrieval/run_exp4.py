@@ -115,6 +115,10 @@ def parse_args():
     ap.add_argument("--budget-floor", type=int, default=4)
     ap.add_argument("--gpu-mem-util", type=float, default=0.90)
     ap.add_argument("--max-model-len", type=int, default=32768)
+    ap.add_argument("--max-num-seqs", type=int, default=None,
+                    help="cap scheduler concurrency; trims vLLM's KV-cache "
+                         "requirement on big models (Gemma-4-31B). "
+                         "Scheduling only — no effect on outputs.")
     return ap.parse_args()
 
 
@@ -228,7 +232,8 @@ def main():
             print(f"\n[phase0] ===== {model_id} (thinking OFF for Qwen, "
                   f"greedy, {n0} episodes, log-only caps) =====", flush=True)
             _LLM = vllm_runner.make_llm(model_id, max_model_len=args.max_model_len,
-                                         gpu_memory_utilization=args.gpu_mem_util)
+                                         gpu_memory_utilization=args.gpu_mem_util,
+                                         max_num_seqs=args.max_num_seqs)
             run_model_condition(args, model_id, "E4-A", recs0, refs0, server,
                                 caps, tag="_p0", n_total=n0)
             vllm_runner.free_llm(_LLM)
@@ -245,7 +250,8 @@ def main():
     for model_id in args.models:
         print(f"\n[exp4] ===== {model_id} =====", flush=True)
         _LLM = vllm_runner.make_llm(model_id, max_model_len=args.max_model_len,
-                                     gpu_memory_utilization=args.gpu_mem_util)
+                                     gpu_memory_utilization=args.gpu_mem_util,
+                                     max_num_seqs=args.max_num_seqs)
         for condition in args.conditions:
             spec = CONDITIONS[condition]
             run_model_condition(args, model_id, condition, records, refs,

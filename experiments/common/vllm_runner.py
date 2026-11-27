@@ -24,13 +24,24 @@ def make_llm(
     dtype: str = "bfloat16",
     seed: int = 0,
     enforce_eager: bool = False,
+    max_num_seqs: int = None,
 ) -> LLM:
     """Instantiate a text-generation vLLM engine for one model.
 
     enforce_eager=True disables torch.compile + CUDA graphs; needed for
     architectures whose graphs hit inductor bugs (Mistral-3 family) —
     slower decode, identical greedy outputs.
+
+    max_num_seqs caps scheduler concurrency. vLLM's KV-cache *requirement*
+    grows with it (per-seq watermarks); on big models (Gemma-4-31B) the
+    default inflates the requirement past what fits on an 80GB A100.
+    Capping it (e.g. 64) frees GiBs of KV room with little throughput
+    cost for long thinking decodes. None = vLLM default. No effect on
+    outputs — scheduling only.
     """
+    kwargs = {}
+    if max_num_seqs is not None:
+        kwargs["max_num_seqs"] = max_num_seqs
     return LLM(
         model=model_id,
         tensor_parallel_size=1,
@@ -41,6 +52,7 @@ def make_llm(
         enforce_eager=enforce_eager,
         disable_log_stats=True,
         trust_remote_code=True,
+        **kwargs,
     )
 
 

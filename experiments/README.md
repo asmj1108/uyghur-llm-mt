@@ -331,6 +331,19 @@ retrieval substitute, not stack. Writes
 bash experiments/exp4_agentic_retrieval/run_exp4_gemma12.sh   # batch-safe, ~3-6 h GPU
 ```
 
+### Exp 4/5 follow-up: big-model study (`run_exp4_bigmodels.sh`)
+
+Gemma-4-31B + Qwen3.5-27B, each C0/C7 (reuse) / C3L (new — first 27B/31B
+C3L cells) / E4-A / E4-AT. Tests whether Gemma-12B's pull≈push tie and
+thinking-substitution hold at the next scale step. C3L-Thinking deliberately
+not run (Exp5 verdict). Protocol deviations documented in the header
+(max-model-len 32768 — guardrail not binding, KV headroom at 27B/31B).
+Writes `results/exp4_bigmodels_{metrics.json,summary.md}`.
+
+```bash
+bash experiments/exp4_agentic_retrieval/run_exp4_bigmodels.sh  # batch-safe, ~12-18 h GPU
+```
+
 ## Experiment 5 — thinking mode × C3L (`exp5_thinking_static/`)
 
 Does native thinking substitute for, complement, or interfere with the pushed

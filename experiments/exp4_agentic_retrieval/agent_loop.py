@@ -23,23 +23,38 @@ from experiments.common.vllm_runner import _strip_think
 # registry names, per family
 PARSER_BY_MODEL = {
     "Qwen/Qwen3.5-9B": "qwen3_coder",
+    "Qwen/Qwen3.5-27B": "qwen3_coder",   # same family/parser as 9B
     "meta-llama/Llama-3.1-8B-Instruct": "llama3_json",
     "mistralai/Ministral-3-8B-Instruct-2512-BF16": "mistral",
     "google/gemma-4-E4B-it": "gemma4",
     "google/gemma-4-12b-it": "gemma4",   # same family/parser as E4B
+    "google/gemma-4-31b-it": "gemma4",   # same family/parser as E4B
 }
 
 # Qwen3.5: thinking force-disabled (same regime as every prior experiment)
 CHAT_KWARGS_BY_MODEL = {
     "Qwen/Qwen3.5-9B": {"enable_thinking": False},
+    "Qwen/Qwen3.5-27B": {"enable_thinking": False},
 }
 
 # Thinking-output markers: text before the marker is reasoning, after is
 # content (tool calls / final answer)
 THINK_MARKER_BY_MODEL = {
     "Qwen/Qwen3.5-9B": "**END**",
+    "Qwen/Qwen3.5-27B": "**END**",       # same Qwen3.5 reasoning-end marker
     "google/gemma-4-E4B-it": "<channel|>",
     "google/gemma-4-12b-it": "<channel|>",  # same Gemma-4 thinking channel
+    "google/gemma-4-31b-it": "<channel|>",  # same Gemma-4 thinking channel
+}
+
+# Qwen-27B final turns can include the think-channel close token literally:
+# vLLM renders it as '</think>' at the boundary between reasoning and answer
+# (sometimes at the start of the returned text). This is channel syntax, not
+# answer text: strip the prefix and count it as evidence that the thought
+# channel closed. Reasoning-bleed finals with no close token remain untouched
+# and are scored as generated.
+CHANNEL_CLOSE_BY_MODEL = {
+    "Qwen/Qwen3.5-27B": "</think>",
 }
 
 # Llama-3.1's chat template only supports a single tool call per assistant
@@ -105,6 +120,7 @@ class Episode:
     n_unresolved: int = 0
     n_length_caps: int = 0
     think_chars: int = 0
+    n_think_close: int = 0
     n_skipped_calls: int = 0
     forced_final: bool = False
     draft: Optional[str] = None      # draft-first protocol: first own attempt
@@ -141,6 +157,7 @@ class AgentRunner:
         self.thinking = thinking
         self.sampling = sampling or {"temperature": 0.0}
         self.think_marker = THINK_MARKER_BY_MODEL.get(model_id)
+        self.channel_close = CHANNEL_CLOSE_BY_MODEL.get(model_id)
         self.budget_policy = budget_policy
         self.budget_alpha = budget_alpha
         self.budget_floor = budget_floor
@@ -298,11 +315,19 @@ class AgentRunner:
             ep.n_calls += 1
         return bool(skipped)
 
-    def _final_answer_text(self, raw: str) -> str:
+    def _final_answer_text(self, raw: str, ep: "Episode" = None) -> str:
         """Extract the final-answer text: in thinking mode, reasoning may
-        precede the answer; use the reasoning-end marker if present."""
+        precede the answer; use the reasoning-end marker if present. Falls
+        back to the Qwen-27B think-channel close token ('</think>') when it
+        leaks into the final text — stripped as syntax and counted as
+        thinking evidence (n_think_close)."""
         if self.think_marker and self.think_marker in raw:
             return raw.split(self.think_marker, 1)[1].strip()
+        if (self.thinking and self.channel_close
+                and self.channel_close in raw):
+            if ep is not None:
+                ep.n_think_close += 1
+            return raw.split(self.channel_close, 1)[1].strip()
         return raw.strip()
 
     def _looks_like_tool_call(self, text: str) -> bool:
@@ -411,7 +436,7 @@ class AgentRunner:
                     # garbage as a translation
                     if self._looks_like_tool_call(raw):
                         ep.n_parse_failures += 1
-                        self._append_assistant(ep, self._final_answer_text(raw), [])
+                        self._append_assistant(ep, self._final_answer_text(raw, ep), [])
                         ep.messages.append({"role": "user", "content":
                                              "Your tool call could not be "
                                              "parsed. When providing a word "
@@ -425,7 +450,7 @@ class AgentRunner:
                         still_active.append(ep)
                         continue
 
-                    final_text = self._final_answer_text(raw)
+                    final_text = self._final_answer_text(raw, ep)
                     if (self.draft_first and ep.draft is None
                             and not ep.forced_final and ep.n_calls == 0):
                         # draft-first protocol: the first no-call turn with
@@ -446,7 +471,7 @@ class AgentRunner:
                 if ep.forced_final:
                     # model ignored the "no more tools" instruction: the
                     # refusal to stop is protocol data; terminate the episode
-                    ep.translation = self._final_answer_text(raw)
+                    ep.translation = self._final_answer_text(raw, ep)
                     ep.finish = "budget_forced"
                     done[ep.sent_idx] = ep
                     continue
@@ -476,7 +501,7 @@ class AgentRunner:
 
                 if ep.n_rounds >= self.max_rounds + 2:
                     # hard stop: keep whatever text we have
-                    ep.translation = self._final_answer_text(raw)
+                    ep.translation = self._final_answer_text(raw, ep)
                     ep.finish = ("round_cap" if ep.n_calls else "failed")
                     done[ep.sent_idx] = ep
                     continue
@@ -507,6 +532,7 @@ def episode_record(ep: Episode, model_id: str, condition: str) -> dict:
         "n_invalid_calls": ep.n_invalid_calls,
         "n_length_caps": ep.n_length_caps,
         "think_chars": ep.think_chars,
+        "n_think_close": ep.n_think_close,
         "n_unresolved": ep.n_unresolved,
         "tool_mix": ep.tool_mix,
         "addressing": ep.addressing,
