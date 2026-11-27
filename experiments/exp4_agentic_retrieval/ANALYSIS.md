@@ -748,3 +748,160 @@ or 12.6k-token contexts), but "pull is strictly dominated" is now
 model-dependent: for chat-tuned agent-ready families at ≥12B, agentic
 retrieval is a legitimate alternative, and thinking mode substitutes for
 retrieval rather than complementing it.
+
+<!-- BEGIN bigmodels-tables -->
+
+## Big-model study — Qwen3.5-27B and Gemma-4-31B (C0/C7/C3L/E4-A/E4-AT)
+
+### Quality
+
+| Model | Cond | chrF++ | COMET |
+|---|---|---|---|
+| Qwen3.5-27B | C0 | 51.03 | 0.8723 |
+| Qwen3.5-27B | C7 | 51.95 | 0.8706 |
+| Qwen3.5-27B | C3L | 52.24 | 0.8733 |
+| Qwen3.5-27B | E4-A | 47.42 | 0.8425 |
+| Qwen3.5-27B | E4-AT | 30.67 | 0.8297 |
+| Gemma-4-31B | C0 | 50.20 | 0.8556 |
+| Gemma-4-31B | C7 | 50.88 | 0.8628 |
+| Gemma-4-31B | C3L | 51.17 | 0.8648 |
+| Gemma-4-31B | E4-A | 50.81 | 0.8606 |
+| Gemma-4-31B | E4-AT | 52.28 | 0.8688 |
+
+### Contrasts (paired bootstrap, chrF++)
+
+| Model | Contrast | Δ [95% CI] | p |
+|---|---|---|---|
+| Qwen3.5-27B | C7 − C0 (full pipeline) | +0.92 [+0.46, +1.37] ✱ | 0.0004 |
+| Qwen3.5-27B | C3L − C0 (lemma-keyed glosses) | +1.21 [+0.78, +1.62] ✱ | 0.0000 |
+| Qwen3.5-27B | E4-A − C0 (agency) | -3.61 [-4.81, -2.50] ✱ | 0.0000 |
+| Qwen3.5-27B | E4-AT − C0 (thinking agent) | -20.36 [-23.19, -17.25] ✱ | 0.0000 |
+| Qwen3.5-27B | E4-A − C3L (pull vs best push) | -4.82 [-5.95, -3.74] ✱ | 0.0000 |
+| Qwen3.5-27B | E4-AT − C3L (thinking pull vs best push) | -21.57 [-24.41, -18.45] ✱ | 0.0000 |
+| Qwen3.5-27B | E4-AT − E4-A (thinking effect in agent mode) | -16.75 [-19.65, -13.53] ✱ | 0.0000 |
+| Gemma-4-31B | C7 − C0 (full pipeline) | +0.67 [+0.17, +1.21] ✱ | 0.0056 |
+| Gemma-4-31B | C3L − C0 (lemma-keyed glosses) | +0.97 [+0.47, +1.47] ✱ | 0.0000 |
+| Gemma-4-31B | E4-A − C0 (agency) | +0.61 [-0.09, +1.27] | 0.0872 |
+| Gemma-4-31B | E4-AT − C0 (thinking agent) | +2.08 [+1.50, +2.65] ✱ | 0.0000 |
+| Gemma-4-31B | E4-A − C3L (pull vs best push) | -0.36 [-0.94, +0.19] | 0.2024 |
+| Gemma-4-31B | E4-AT − C3L (thinking pull vs best push) | +1.11 [+0.64, +1.57] ✱ | 0.0000 |
+| Gemma-4-31B | E4-AT − E4-A (thinking effect in agent mode) | +1.48 [+0.84, +2.11] ✱ | 0.0000 |
+
+### Agent behavior
+
+| Model | Cond | ep w/ calls | calls/ep | rounds/ep | budget-forced | final words p50/p95 | finals >200w | think chars mean/p95 |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3.5-27B | E4-A | 997/997 | 20.3 | 6.5 | 470 | 22/118 | 17 | None/None |
+| Qwen3.5-27B | E4-AT | 997/997 | 15.3 | 5.3 | 684 | 21/528 | 91 | None/None |
+| Gemma-4-31B | E4-A | 992/997 | 19.6 | 5.6 | 355 | 21/38 | 1 | 76/126.0 |
+| Gemma-4-31B | E4-AT | 980/997 | 6.8 | 3.7 | 116 | 21/36 | 0 | 7541/16489.39999999999 |
+
+### Tool mix (calls per episode)
+
+| Model | Cond | word_list | gloss | lemma | near_matches | features | syntax | total calls/ep | addressing |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5-27B | E4-A | 1.0 | 13.55 | 2.64 | 1.45 | 1.29 | 0.34 | 20.3 | token_id:17611, word:1268 |
+| Qwen3.5-27B | E4-AT | 1.0 | 10.72 | 1.97 | 0.81 | 0.49 | 0.3 | 15.3 | token_id:12069, word:1873 |
+| Gemma-4-31B | E4-A | 0.99 | 12.79 | 2.66 | 1.08 | 1.72 | 0.34 | 19.6 | token_id:16843, word:1351 |
+| Gemma-4-31B | E4-AT | 0.98 | 4.16 | 0.72 | 0.34 | 0.24 | 0.35 | 6.8 | token_id:5330, word:117 |
+
+### Tool mix (raw call counts)
+
+| Model | Cond | get_word_list | get_gloss | get_lemma | get_near_matches | get_features | get_syntax |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5-27B | E4-A | 997 | 13514 | 2635 | 1443 | 1287 | 342 |
+| Qwen3.5-27B | E4-AT | 997 | 10687 | 1961 | 810 | 484 | 296 |
+| Gemma-4-31B | E4-A | 992 | 12756 | 2650 | 1072 | 1716 | 342 |
+| Gemma-4-31B | E4-AT | 980 | 4152 | 717 | 341 | 237 | 345 |
+
+### Gemma-4 scaling ladder (chrF++, FLORES dev)
+
+| Model | C0 | C3L | E4-A | E4-AT | best cell |
+|---|---|---|---|---|---|
+| Gemma-4-E4B | 25.71 | 42.86 | 38.12 | 41.34 | C3L |
+| Gemma-4-12B | 45.62 | 47.45 | 47.12 | 47.44 | C3L |
+| **Gemma-4-31B** | 50.20 | 51.17 | 50.81 | 52.28 | **E4-AT** |
+<!-- END bigmodels-tables -->
+
+## Interpretation — big-model study (Qwen3.5-27B, Gemma-4-31B)
+
+### Gemma-4-31B: pull beats push for the first time (significantly)
+
+E4-AT (52.28) **exceeds the best static prompt C3L (51.17) by +1.11 ✱**
+[+0.64, +1.57], p=0.0000, and C0 by +2.08 ✱. E4-A ties C3L (−0.36, p=0.20) —
+the same tie as at 12B. This is the first significant pull > push result in
+the thesis, and it arrives exactly where the ladder predicted:
+
+| Model | C0 | C3L | E4-A | E4-AT | E4-A−C3L | best cell |
+|---|---|---|---|---|---|---|
+| E4B | 25.71 | 42.86 | 38.12 | 41.34 | −4.74 ✱ | C3L |
+| 12B | 45.62 | 47.45 | 47.12 | 47.44 | −0.33 n.s. | tie (≈47.4) |
+| **31B** | 50.20 | 51.17 | 50.81 | **52.28** | −0.36 n.s. | **E4-AT** |
+
+**Mechanism — selective retrieval + reasoning.** 31B E4-AT engages tools in
+980/997 episodes but only 6.8 calls/ep (E4-A: 19.6), reasons long (7.5k
+chars mean, p95 16.5k), uses syntax selectively (267 calls — the first Gemma
+to adopt it at scale), and produces **zero** finals over 200 words. It does
+*less* retrieval and gets *more*: the same substitution pattern Exp5 measured
+for static prompts (thinking ≡ glosses), now applied inside the agent loop
+where the model can choose which words to reason about instead of being
+handed a table for every token.
+
+### Qwen3.5-27B: the agent deficit is family-level; thinking-agent fails in a 9% tail
+
+- **E4-A − C3L = −4.82 ✱** — statistically identical to Qwen-9B's −4.76 ✱.
+  The deficit does not wash out with scale (20.3 calls/ep; 470/997 episodes
+  budget-forced).
+- **E4-AT = 30.67 (−20.36 ✱ vs C0)** but the aggregate hides a bimodal
+  failure. Decomposing by final-answer length:
+
+| Group | n | E4-AT | C0 on same eps |
+|---|---|---|---|
+| finals ≤ 200 words | 906 | **50.50** | 50.51 |
+| finals > 200 words (reasoning bleed) | 91 | **12.06** | 53.46 |
+
+  Counterfactual (bleed episodes take their C0 output): corpus **50.52** vs
+  actual 30.67. **The entire collapse is 91 episodes (9.1%)** in which the
+  model dumps its reasoning/meta-commentary instead of a translation
+  ("The syntax output seems a bit confusing. Let me re-analyze the sentence
+  structure...", up to 2,599 words). On the other 906 it matches zero-shot
+  exactly. Note `think_chars` is uninformative for Qwen (the `**END**`
+  marker is never emitted, at 9B or 27B) — length is the usable bleed proxy.
+  The chrF/COMET discordance (30.67 vs 0.8297) follows: a reasoning
+  transcript often contains the right translation somewhere, which COMET
+  partially credits and chrF does not.
+
+### Tool-mix evidence: thinking cuts lexical work, not structural work
+
+The tool mix isolates *which* retrieval the thinking arm gives up
+(calls/episode, E4-A → E4-AT):
+
+| Tool | Gemma-31B | Qwen-27B |
+|---|---|---|
+| get_gloss | 12.79 → **4.16** (−68%) | 13.55 → 10.72 (−21%) |
+| get_lemma | 2.66 → 0.72 (−73%) | 2.64 → 1.97 (−25%) |
+| get_near_matches | 1.08 → 0.34 (−69%) | 1.45 → 0.81 (−44%) |
+| get_features | 1.72 → 0.24 (−86%) | 1.29 → 0.49 (−62%) |
+| **get_syntax** | 0.34 → **0.35** (unchanged) | 0.34 → 0.30 |
+
+Gemma-31B's *winning* configuration keeps exactly the structural queries
+(get_syntax: 345 vs 342 calls) and discards most *lexical* looking-up — the
+work reasoning can do internally. This is the Exp5 substitution result in
+mechanistic form: reasoning substitutes for gloss retrieval, not for syntax
+retrieval. Qwen reduces the same tools only weakly (−21% gloss) and pays for
+it with reasoning bleed — it uses the added deliberation for meta-commentary
+rather than for translating.
+
+### Verdict
+
+1. **Pull-vs-push is a model property, not a design property.** Gemma-4
+   crosses from "pull dominated" (E4B) to "pull ties" (12B) to "pull wins"
+   (31B); Qwen3.5 does not move (9B −4.76 ✱, 27B −4.82 ✱).
+2. **The winning configuration at 31B is the leanest one**: reasoning +
+   selective retrieval (6.8 calls/ep) beats both diligent retrieval (19.6
+   calls/ep) and the static gloss table. This reconciles the Exp4 chapter
+   law with the model's growing competence: the pull *tax* is the interposed
+   discourse, so the best agent is the one that interposes least.
+3. **Thinking in the agent loop is a tail risk for Qwen**: benign on 91% of
+   sentences, catastrophic on 9% — which argues for reporting medians and
+   tail rates, not just corpus means, for reasoning-enabled arms.

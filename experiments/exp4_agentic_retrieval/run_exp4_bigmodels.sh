@@ -81,26 +81,8 @@ echo "[big] engine config: ${ENGINE_ARGS[*]}"
     --budget-policy proportional --budget-alpha 1.0 --budget-floor 4 \
     "${ENGINE_ARGS[@]}"
 
-# --- 5. scoring: chrF++ + COMET vs the static baselines -----------------------
-"${TMPDIR}/scoring/bin/python" -u experiments/common/evaluator.py \
-    --results \
-      experiments/exp2_model_scaling/results/qwen3.5-27b_c0_baseline.results.jsonl \
-      experiments/exp2_model_scaling/results/qwen3.5-27b_c7_full.results.jsonl \
-      experiments/exp3_cross_family/results/qwen3.5-27b_c3_dict_lemma.results.jsonl \
-      experiments/exp4_agentic_retrieval/results/qwen3.5-27b_e4-a.results.jsonl \
-      experiments/exp4_agentic_retrieval/results/qwen3.5-27b_e4-at.results.jsonl \
-      experiments/exp3_cross_family/results/gemma-4-31b-it_c0_baseline.results.jsonl \
-      experiments/exp3_cross_family/results/gemma-4-31b-it_c7_full.results.jsonl \
-      experiments/exp3_cross_family/results/gemma-4-31b-it_c3_dict_lemma.results.jsonl \
-      experiments/exp4_agentic_retrieval/results/gemma-4-31b-it_e4-a.results.jsonl \
-      experiments/exp4_agentic_retrieval/results/gemma-4-31b-it_e4-at.results.jsonl \
-    --labels "Qwen3.5-27B C0" "Qwen3.5-27B C7" "Qwen3.5-27B C3L" \
-             "Qwen3.5-27B E4-A" "Qwen3.5-27B E4-AT" \
-             "Gemma-4-31B C0" "Gemma-4-31B C7" "Gemma-4-31B C3L" \
-             "Gemma-4-31B E4-A" "Gemma-4-31B E4-AT" \
-    --out experiments/exp4_agentic_retrieval/results/exp4_bigmodels_metrics.json \
-    --summary experiments/exp4_agentic_retrieval/results/exp4_bigmodels_summary.md \
-    --title "Exp 4/5 follow-up — big-model study (Qwen3.5-27B, Gemma-4-31B)" \
-    --delta-label "vs own C0 (first run per model)"
+# --- 5. scoring + analysis (scoring env) -------------------------------------
+"${TMPDIR}/scoring/bin/python" -u \
+    experiments/exp4_agentic_retrieval/score_exp4_bigmodels.py
 
 echo "[big] done — see experiments/exp4_agentic_retrieval/results/exp4_bigmodels_summary.md"

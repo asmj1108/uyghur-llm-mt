@@ -333,12 +333,18 @@ bash experiments/exp4_agentic_retrieval/run_exp4_gemma12.sh   # batch-safe, ~3-6
 
 ### Exp 4/5 follow-up: big-model study (`run_exp4_bigmodels.sh`)
 
-Gemma-4-31B + Qwen3.5-27B, each C0/C7 (reuse) / C3L (new — first 27B/31B
-C3L cells) / E4-A / E4-AT. Tests whether Gemma-12B's pull≈push tie and
-thinking-substitution hold at the next scale step. C3L-Thinking deliberately
-not run (Exp5 verdict). Protocol deviations documented in the header
-(max-model-len 32768 — guardrail not binding, KV headroom at 27B/31B).
-Writes `results/exp4_bigmodels_{metrics.json,summary.md}`.
+Gemma-4-31B + Qwen3.5-27B, each C0/C7 (reuse) / C3L / E4-A / E4-AT.
+C3L-Thinking not run (Exp5 verdict). Scoring: `score_exp4_bigmodels.py`
+(chrF++/COMET + paired bootstrap + behavior), writing
+`results/exp4_bigmodels_{metrics.json,summary.md}` + an `ANALYSIS.md` section.
+
+**Result:** Gemma-4-31B is the first model where pull beats push —
+E4-AT 52.28 vs C3L 51.17 (**+1.11 ✱**) with *fewer* calls (6.8 vs 19.6/ep);
+E4-A ties C3L. The Gemma ladder is E4B (C3L best, −4.74 ✱) → 12B (tie) →
+31B (E4-AT best). Qwen3.5-27B: E4-A − C3L −4.82 ✱ (identical to 9B — a
+family property), and E4-AT collapses to 30.67 **entirely because of 91
+episodes (9.1%) that dump reasoning into the final** (the other 906 score
+50.50 ≈ C0's 50.51; counterfactual 50.52).
 
 ```bash
 bash experiments/exp4_agentic_retrieval/run_exp4_bigmodels.sh  # batch-safe, ~12-18 h GPU

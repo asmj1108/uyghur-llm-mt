@@ -1,0 +1,312 @@
+{
+  "scores": {
+    "Qwen3.5-27B|C0": {
+      "chrfpp": 51.03,
+      "comet": 0.8723
+    },
+    "Qwen3.5-27B|C7": {
+      "chrfpp": 51.95,
+      "comet": 0.8706
+    },
+    "Qwen3.5-27B|C3L": {
+      "chrfpp": 52.24,
+      "comet": 0.8733
+    },
+    "Qwen3.5-27B|E4-A": {
+      "chrfpp": 47.42,
+      "comet": 0.8425
+    },
+    "Qwen3.5-27B|E4-AT": {
+      "chrfpp": 30.67,
+      "comet": 0.8297
+    },
+    "Gemma-4-31B|C0": {
+      "chrfpp": 50.2,
+      "comet": 0.8556
+    },
+    "Gemma-4-31B|C7": {
+      "chrfpp": 50.88,
+      "comet": 0.8628
+    },
+    "Gemma-4-31B|C3L": {
+      "chrfpp": 51.17,
+      "comet": 0.8648
+    },
+    "Gemma-4-31B|E4-A": {
+      "chrfpp": 50.81,
+      "comet": 0.8606
+    },
+    "Gemma-4-31B|E4-AT": {
+      "chrfpp": 52.28,
+      "comet": 0.8688
+    }
+  },
+  "contrasts": {
+    "Qwen3.5-27B|C7 − C0 (full pipeline)": {
+      "delta": 0.92,
+      "ci_lo": 0.46,
+      "ci_hi": 1.37,
+      "p": 0.0004
+    },
+    "Qwen3.5-27B|C3L − C0 (lemma-keyed glosses)": {
+      "delta": 1.21,
+      "ci_lo": 0.78,
+      "ci_hi": 1.62,
+      "p": 0.0
+    },
+    "Qwen3.5-27B|E4-A − C0 (agency)": {
+      "delta": -3.61,
+      "ci_lo": -4.81,
+      "ci_hi": -2.5,
+      "p": 0.0
+    },
+    "Qwen3.5-27B|E4-AT − C0 (thinking agent)": {
+      "delta": -20.36,
+      "ci_lo": -23.19,
+      "ci_hi": -17.25,
+      "p": 0.0
+    },
+    "Qwen3.5-27B|E4-A − C3L (pull vs best push)": {
+      "delta": -4.82,
+      "ci_lo": -5.95,
+      "ci_hi": -3.74,
+      "p": 0.0
+    },
+    "Qwen3.5-27B|E4-AT − C3L (thinking pull vs best push)": {
+      "delta": -21.57,
+      "ci_lo": -24.41,
+      "ci_hi": -18.45,
+      "p": 0.0
+    },
+    "Qwen3.5-27B|E4-AT − E4-A (thinking effect in agent mode)": {
+      "delta": -16.75,
+      "ci_lo": -19.65,
+      "ci_hi": -13.53,
+      "p": 0.0
+    },
+    "Gemma-4-31B|C7 − C0 (full pipeline)": {
+      "delta": 0.67,
+      "ci_lo": 0.17,
+      "ci_hi": 1.21,
+      "p": 0.0056
+    },
+    "Gemma-4-31B|C3L − C0 (lemma-keyed glosses)": {
+      "delta": 0.97,
+      "ci_lo": 0.47,
+      "ci_hi": 1.47,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-A − C0 (agency)": {
+      "delta": 0.61,
+      "ci_lo": -0.09,
+      "ci_hi": 1.27,
+      "p": 0.0872
+    },
+    "Gemma-4-31B|E4-AT − C0 (thinking agent)": {
+      "delta": 2.08,
+      "ci_lo": 1.5,
+      "ci_hi": 2.65,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-A − C3L (pull vs best push)": {
+      "delta": -0.36,
+      "ci_lo": -0.94,
+      "ci_hi": 0.19,
+      "p": 0.2024
+    },
+    "Gemma-4-31B|E4-AT − C3L (thinking pull vs best push)": {
+      "delta": 1.11,
+      "ci_lo": 0.64,
+      "ci_hi": 1.57,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-AT − E4-A (thinking effect in agent mode)": {
+      "delta": 1.48,
+      "ci_lo": 0.84,
+      "ci_hi": 2.11,
+      "p": 0.0
+    }
+  },
+  "behavior": {
+    "Qwen3.5-27B|E4-A": {
+      "n": 997,
+      "tool_mix": {
+        "get_word_list": 997,
+        "get_gloss": 13514,
+        "get_lemma": 2635,
+        "get_features": 1287,
+        "get_near_matches": 1443,
+        "get_syntax": 342
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 1.0,
+        "get_gloss": 13.55,
+        "get_lemma": 2.64,
+        "get_features": 1.29,
+        "get_near_matches": 1.45,
+        "get_syntax": 0.34
+      },
+      "addressing": {
+        "token_id": 17611,
+        "word": 1268
+      },
+      "resolution": {
+        "n/a": 1339,
+        "token_id": 17611,
+        "exact": 454,
+        "stem_prefix": 526,
+        "unresolved": 193,
+        "edit_distance_1": 78,
+        "ambiguous": 17
+      },
+      "episodes_with_calls": 997,
+      "calls_mean": 20.3,
+      "rounds_mean": 6.5,
+      "budget_forced": 470,
+      "round_cap": 3,
+      "context_overflow": 0,
+      "empty_translations": 0,
+      "final_words_mean": 32.3,
+      "final_words_p50": 22.0,
+      "final_words_p95": 118.19999999999993,
+      "finals_over_200w": 17,
+      "think_chars_mean": null,
+      "think_chars_p95": null
+    },
+    "Qwen3.5-27B|E4-AT": {
+      "n": 997,
+      "tool_mix": {
+        "get_word_list": 997,
+        "get_gloss": 10687,
+        "get_lemma": 1961,
+        "get_near_matches": 810,
+        "get_syntax": 296,
+        "get_features": 484
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 1.0,
+        "get_gloss": 10.72,
+        "get_lemma": 1.97,
+        "get_near_matches": 0.81,
+        "get_syntax": 0.3,
+        "get_features": 0.49
+      },
+      "addressing": {
+        "token_id": 12069,
+        "word": 1873
+      },
+      "resolution": {
+        "n/a": 1293,
+        "token_id": 12069,
+        "exact": 1455,
+        "stem_prefix": 247,
+        "edit_distance_1": 38,
+        "unresolved": 125,
+        "ambiguous": 8
+      },
+      "episodes_with_calls": 997,
+      "calls_mean": 15.3,
+      "rounds_mean": 5.3,
+      "budget_forced": 684,
+      "round_cap": 0,
+      "context_overflow": 0,
+      "empty_translations": 0,
+      "final_words_mean": 93.3,
+      "final_words_p50": 21.0,
+      "final_words_p95": 527.5999999999998,
+      "finals_over_200w": 91,
+      "think_chars_mean": null,
+      "think_chars_p95": null
+    },
+    "Gemma-4-31B|E4-A": {
+      "n": 997,
+      "tool_mix": {
+        "get_word_list": 992,
+        "get_syntax": 342,
+        "get_gloss": 12756,
+        "get_lemma": 2650,
+        "get_near_matches": 1072,
+        "get_features": 1716
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 0.99,
+        "get_syntax": 0.34,
+        "get_gloss": 12.79,
+        "get_lemma": 2.66,
+        "get_near_matches": 1.08,
+        "get_features": 1.72
+      },
+      "addressing": {
+        "token_id": 16843,
+        "word": 1351
+      },
+      "resolution": {
+        "n/a": 1335,
+        "token_id": 16843,
+        "stem_prefix": 503,
+        "unresolved": 362,
+        "exact": 390,
+        "edit_distance_1": 85,
+        "ambiguous": 11
+      },
+      "episodes_with_calls": 992,
+      "calls_mean": 19.6,
+      "rounds_mean": 5.6,
+      "budget_forced": 355,
+      "round_cap": 0,
+      "context_overflow": 0,
+      "empty_translations": 0,
+      "final_words_mean": 24.2,
+      "final_words_p50": 21.0,
+      "final_words_p95": 38.0,
+      "finals_over_200w": 1,
+      "think_chars_mean": 76,
+      "think_chars_p95": 126.0
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 997,
+      "tool_mix": {
+        "get_word_list": 980,
+        "get_gloss": 4152,
+        "get_lemma": 717,
+        "get_syntax": 345,
+        "get_near_matches": 341,
+        "get_features": 237
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 0.98,
+        "get_gloss": 4.16,
+        "get_lemma": 0.72,
+        "get_syntax": 0.35,
+        "get_near_matches": 0.34,
+        "get_features": 0.24
+      },
+      "addressing": {
+        "token_id": 5330,
+        "word": 117
+      },
+      "resolution": {
+        "n/a": 1325,
+        "token_id": 5330,
+        "stem_prefix": 47,
+        "unresolved": 30,
+        "edit_distance_1": 1,
+        "exact": 36,
+        "ambiguous": 3
+      },
+      "episodes_with_calls": 980,
+      "calls_mean": 6.8,
+      "rounds_mean": 3.7,
+      "budget_forced": 116,
+      "round_cap": 0,
+      "context_overflow": 0,
+      "empty_translations": 0,
+      "final_words_mean": 22.1,
+      "final_words_p50": 21.0,
+      "final_words_p95": 36.0,
+      "finals_over_200w": 0,
+      "think_chars_mean": 7541,
+      "think_chars_p95": 16489.39999999999
+    }
+  }
+}
