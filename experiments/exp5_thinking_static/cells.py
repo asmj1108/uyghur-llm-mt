@@ -63,6 +63,7 @@ THINK_MARKER_BY_TAG = {
     "qwen3.5-9b": None,
     "gemma-4-e4b-it": "<channel|>",
     "gemma-4-12b-it": "<channel|>",  # same family (see run_exp4_gemma12.sh)
+    "gemma-4-31b-it": "<channel|>",  # same family (run_exp5_gemma31.sh)
 }
 
 MODELS = [
@@ -92,6 +93,12 @@ REUSE = {
         f"{E3}/gemma-4-e4b-it_c0_baseline.results.jsonl",
     ("gemma-4-e4b-it", "c3_dict_lemma", "greedy"):
         f"{E3}/gemma-4-e4b-it_c3_dict_lemma.results.jsonl",
+    # Gemma-4-31B greedy cells (Exp3 cross-family; read in place by
+    # score_exp5_gemma31.py, which scores them next to the 31B T cells)
+    ("gemma-4-31b-it", "c0_baseline", "greedy"):
+        f"{E3}/gemma-4-31b-it_c0_baseline.results.jsonl",
+    ("gemma-4-31b-it", "c3_dict_lemma", "greedy"):
+        f"{E3}/gemma-4-31b-it_c3_dict_lemma.results.jsonl",
     # arm T C0 cells for Qwen — Exp2b thinking runs (recommended sampling)
     ("qwen3.5-9b", "c0_baseline", "thinkrec"):
         f"{E2B}/qwen3.5-9b_c0_baseline_think-recommended.results.jsonl",

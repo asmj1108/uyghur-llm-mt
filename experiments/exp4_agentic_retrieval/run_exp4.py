@@ -119,6 +119,11 @@ def parse_args():
                     help="cap scheduler concurrency; trims vLLM's KV-cache "
                          "requirement on big models (Gemma-4-31B). "
                          "Scheduling only — no effect on outputs.")
+    ap.add_argument("--tag", default="",
+                    help="optional suffix appended to the condition name as "
+                         "'-<tag>' in the results filename, e.g. --tag notk "
+                         "writes <model>_e4-as-notk.results.jsonl. Leaves "
+                         "the original cell file untouched.")
     return ap.parse_args()
 
 
@@ -252,11 +257,12 @@ def main():
         _LLM = vllm_runner.make_llm(model_id, max_model_len=args.max_model_len,
                                      gpu_memory_utilization=args.gpu_mem_util,
                                      max_num_seqs=args.max_num_seqs)
+        suffix = f"-{args.tag}" if args.tag else ""
         for condition in args.conditions:
             spec = CONDITIONS[condition]
             run_model_condition(args, model_id, condition, records, refs,
                                 servers["word"] if spec.get("word_syntax")
-                                else servers["sentence"], caps)
+                                else servers["sentence"], caps, tag=suffix)
         vllm_runner.free_llm(_LLM)
         _LLM = None
 

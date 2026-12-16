@@ -61,8 +61,21 @@ def parse_args():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-model-len", type=int, default=24576)
     ap.add_argument("--gpu-mem-util", type=float, default=0.90)
+    ap.add_argument("--max-num-seqs", type=int, default=None,
+                    help="cap scheduler concurrency; trims vLLM's KV-cache "
+                         "requirement on big models (Gemma-4-31B). "
+                         "Scheduling only — no effect on outputs.")
     ap.add_argument("--chunk-size", type=int, default=64)
     return ap.parse_args()
+
+
+def tag_of(model_id: str) -> str:
+    """Results-file tag for a model id: the MODELS registry entry, else the
+    id's last path segment lowercased (follow-ups such as Gemma-4-31B)."""
+    for m, t, _ in MODELS:
+        if m == model_id:
+            return t
+    return model_id.split("/")[-1].lower()
 
 
 def run_cells(args, model_id, tag, records, refs):
@@ -72,7 +85,8 @@ def run_cells(args, model_id, tag, records, refs):
 
     llm = vllm_runner.make_llm(model_id,
                                 gpu_memory_utilization=args.gpu_mem_util,
-                                max_model_len=args.max_model_len)
+                                max_model_len=args.max_model_len,
+                                max_num_seqs=args.max_num_seqs)
     t0 = time.time()
     try:
         for arm in args.arms:
@@ -128,9 +142,8 @@ def run_cells(args, model_id, tag, records, refs):
 
 def report(args):
     """Answered-rate / loop report for every cell of every requested model."""
-    tag_by_id = {m: t for m, t, _ in MODELS}
     for model_id in args.models:
-        tag = tag_by_id[model_id]
+        tag = tag_of(model_id)
         for arm in args.arms:
             for cond_name in args.conditions:
                 path = cell_path(tag, cond_name, arm, args.limit)
@@ -162,9 +175,8 @@ def main():
         report(args)
         return
 
-    tag_by_id = {m: t for m, t, _ in MODELS}
     for model_id in args.models:
-        run_cells(args, model_id, tag_by_id[model_id], records, refs)
+        run_cells(args, model_id, tag_of(model_id), records, refs)
     report(args)
 
 

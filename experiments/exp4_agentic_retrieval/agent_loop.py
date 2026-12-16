@@ -31,11 +31,23 @@ PARSER_BY_MODEL = {
     "google/gemma-4-31b-it": "gemma4",   # same family/parser as E4B
 }
 
-# Qwen3.5: thinking force-disabled (same regime as every prior experiment)
+# Thinking force-disabled when the condition is thinking OFF (same regime as
+# every prior experiment). Gemma-4 MUST be listed explicitly: its chat
+# template opens the <|channel>thought channel unless 'enable_thinking=False'
+# is passed — that leak produced reasoning in 74/997 episodes of the first
+# Gemma-4-E4B E4-AS cell (re-run clean by run_exp4_gemma_as.sh).
 CHAT_KWARGS_BY_MODEL = {
     "Qwen/Qwen3.5-9B": {"enable_thinking": False},
     "Qwen/Qwen3.5-27B": {"enable_thinking": False},
+    "google/gemma-4-E4B-it": {"enable_thinking": False},
+    "google/gemma-4-12b-it": {"enable_thinking": False},
+    "google/gemma-4-31b-it": {"enable_thinking": False},
 }
+
+# case-insensitive lookup: HF repo ids differ in the 'B'/'b' suffix case
+# (google/gemma-4-31B-it vs google/gemma-4-31b-it)
+CHAT_KWARGS_BY_MODEL_LOWER = {k.lower(): v
+                              for k, v in CHAT_KWARGS_BY_MODEL.items()}
 
 # Thinking-output markers: text before the marker is reasoning, after is
 # content (tool calls / final answer)
@@ -171,7 +183,8 @@ class AgentRunner:
         self.parser = parser_cls(tokenizer)
         self._request = self._make_request()
 
-        self.chat_kwargs = dict(CHAT_KWARGS_BY_MODEL.get(model_id, {}))
+        self.chat_kwargs = dict(
+            CHAT_KWARGS_BY_MODEL_LOWER.get(model_id.lower(), {}))
         if self.thinking:
             self.chat_kwargs["enable_thinking"] = True
         self.single_call = model_id in SINGLE_CALL_PER_TURN
