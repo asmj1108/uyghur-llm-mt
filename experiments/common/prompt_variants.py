@@ -88,11 +88,18 @@ CONDITIONS: List[Condition] = [
 #   C3L : dict-only table identical to C3, but the dictionary column comes
 #         from the pipeline's LEMMA-keyed lookups (80.4% coverage) instead of
 #         surface-form lookups (44.0%). Tests the lemma-vs-surface ablation.
+#   C0S : C0-strict — the exact C0 prompt with ONLY the no-preamble directive
+#         ('Provide only the final fluent English translation without
+#         conversational preamble.') added before '### English Translation:'.
+#         Isolates the preamble/verbosity effect from the linguistic content:
+#         every C1-C7 prompt already carries that directive in its guidance.
 SPECIAL_CONDITIONS: List[Condition] = [
     Condition("S", "s_segmented", False, False, False,
               "Zero-shot, words in a numbered list (presentation-only)"),
     Condition("C3L", "c3_dict_lemma", False, False, True,
               "+ Dictionary (lemma-keyed lookups)", lemma_keyed=True),
+    Condition("C0S", "c0_strict", False, False, False,
+              "Zero-shot + explicit no-preamble directive (C0-strict)"),
 ]
 
 CONDITIONS_BY_ID = {c.cid: c for c in CONDITIONS + SPECIAL_CONDITIONS}
@@ -313,6 +320,17 @@ def build_prompt(cond: Condition, sentence: str, tokens: List[dict],
             "Translate the following Uyghur sentence into fluent, accurate English.\n\n"
             "### Uyghur Source Sentence:\n"
             f"{tok_lines}\n\n"
+            "### English Translation:"
+        )
+
+    # -- C0S: C0-strict (C0 + the no-preamble directive) ----------------------
+    if cond.cid == "C0S":
+        return (
+            "You are an expert Uyghur-to-English translator.\n"
+            "Translate the following Uyghur sentence into fluent, accurate English.\n\n"
+            "### Uyghur Source Sentence:\n"
+            f"{sentence}\n\n"
+            "Provide only the final fluent English translation without conversational preamble.\n\n"
             "### English Translation:"
         )
 

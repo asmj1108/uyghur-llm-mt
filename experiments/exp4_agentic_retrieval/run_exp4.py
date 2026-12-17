@@ -89,10 +89,12 @@ DEFAULTS = {"max_calls": 24, "max_rounds": 8, "max_tokens": 512}
 P0 = {"episodes": 30, "max_calls": 32, "max_rounds": 12, "max_tokens": 1024}
 
 
-def results_path(model_id: str, condition: str, limit=None) -> str:
+def results_path(model_id: str, condition: str, limit=None,
+                 results_dir: str = None) -> str:
     tag = model_id.split("/")[-1].lower()
     lim = f"_n{limit}" if limit else ""
-    return os.path.join(RESULTS_DIR, f"{tag}_{condition.lower()}{lim}.results.jsonl")
+    return os.path.join(results_dir or RESULTS_DIR,
+                        f"{tag}_{condition.lower()}{lim}.results.jsonl")
 
 
 def parse_args():
@@ -124,6 +126,14 @@ def parse_args():
                          "'-<tag>' in the results filename, e.g. --tag notk "
                          "writes <model>_e4-as-notk.results.jsonl. Leaves "
                          "the original cell file untouched.")
+    # Held-out split support (defaults = the FLORES dev paths, unchanged):
+    ap.add_argument("--analysis-jsonl", default=None,
+                    help="per-sentence analysis JSONL (default: "
+                         "stats/flores_dev/dev.results.jsonl)")
+    ap.add_argument("--refs", default=None,
+                    help="reference file (default: flores200_dataset/eng_Latn.dev)")
+    ap.add_argument("--results-dir", default=None,
+                    help="directory for results JSONL (default: exp4_agentic_retrieval/results)")
     return ap.parse_args()
 
 
@@ -134,7 +144,8 @@ def run_model_condition(args, model_id, condition, records, refs, server,
         records, refs = records[:args.limit], refs[:args.limit]
         n = len(records)
 
-    path = results_path(model_id, condition + (tag or ""), args.limit)
+    path = results_path(model_id, condition + (tag or ""), args.limit,
+                         results_dir=args.results_dir)
     completed = ckpt.load_completed(path)
     todo_idx = [i for i in range(n) if i not in completed]
     print(f"[exp4] {model_id} {condition}{tag}: {n - len(todo_idx)}/{n} "
@@ -218,12 +229,13 @@ def main():
     global _LLM
     args = parse_args()
 
-    records = load_flores_records(FLORES_RESULTS_PATH)
-    refs = load_references(DEV_REF)
+    analysis_path = args.analysis_jsonl or FLORES_RESULTS_PATH
+    records = load_flores_records(analysis_path)
+    refs = load_references(args.refs or DEV_REF)
     assert len(records) == len(refs)
-    server = load_server()
+    server = load_server(analysis_path)
     servers = {"sentence": server,
-               "word": load_server(syntax_granularity="word")}
+               "word": load_server(analysis_path, syntax_granularity="word")}
 
     if args.mode == "phase0":
         caps = {"max_calls": P0["max_calls"], "max_rounds": P0["max_rounds"],

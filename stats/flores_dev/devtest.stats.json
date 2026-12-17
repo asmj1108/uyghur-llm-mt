@@ -1,0 +1,750 @@
+{
+  "timestamp": "2026-12-17T14:59:46.161623",
+  "total_time_sec": 595.8,
+  "sec_per_sentence": 0.589,
+  "n_sentences": 1012,
+  "n_tokens": 20982,
+  "n_punct_tokens": 3000,
+  "n_content_tokens": 17982,
+  "n_empty_lemma_tokens": 0,
+  "dict_hits": 14596,
+  "dict_coverage": 0.8117,
+  "n_unique_missed_lemmas": 1785,
+  "top_missed_lemmas": [
+    {
+      "lemma": "ئى",
+      "count": 66
+    },
+    {
+      "lemma": "مۇمكىن",
+      "count": 50
+    },
+    {
+      "lemma": "بولغان",
+      "count": 44
+    },
+    {
+      "lemma": "بېر",
+      "count": 43
+    },
+    {
+      "lemma": "مەدەنىيەت",
+      "count": 30
+    },
+    {
+      "lemma": "ھەرىكەت",
+      "count": 27
+    },
+    {
+      "lemma": "يۇقىرى",
+      "count": 24
+    },
+    {
+      "lemma": "ھېسابلى",
+      "count": 22
+    },
+    {
+      "lemma": "ئوخشى",
+      "count": 21
+    },
+    {
+      "lemma": "ب د ت",
+      "count": 18
+    },
+    {
+      "lemma": "بىرى",
+      "count": 18
+    },
+    {
+      "lemma": "ئۇچرى",
+      "count": 16
+    },
+    {
+      "lemma": "سىستېمى",
+      "count": 15
+    },
+    {
+      "lemma": "پادىشاھ",
+      "count": 15
+    },
+    {
+      "lemma": "بولغاچ",
+      "count": 15
+    },
+    {
+      "lemma": "يەرشارى",
+      "count": 14
+    },
+    {
+      "lemma": "ياپونىيە",
+      "count": 14
+    },
+    {
+      "lemma": "شۇنداقلا",
+      "count": 13
+    },
+    {
+      "lemma": "سۈنئىي",
+      "count": 13
+    },
+    {
+      "lemma": "ئاتىل",
+      "count": 13
+    },
+    {
+      "lemma": "پىروگرامما",
+      "count": 12
+    },
+    {
+      "lemma": "ئا ق ش",
+      "count": 12
+    },
+    {
+      "lemma": "شەھىر",
+      "count": 12
+    },
+    {
+      "lemma": "ھەقق",
+      "count": 12
+    },
+    {
+      "lemma": "فىرانسىيە",
+      "count": 12
+    },
+    {
+      "lemma": "كومپيۇتېر",
+      "count": 12
+    },
+    {
+      "lemma": "ھەمراھ",
+      "count": 11
+    },
+    {
+      "lemma": "ساقلى",
+      "count": 11
+    },
+    {
+      "lemma": "ئاپتوبۇس",
+      "count": 11
+    },
+    {
+      "lemma": "بىردىنبىر",
+      "count": 11
+    },
+    {
+      "lemma": "ئىچىگە",
+      "count": 11
+    },
+    {
+      "lemma": "دېگەن",
+      "count": 10
+    },
+    {
+      "lemma": "مۇلازىمەت",
+      "count": 10
+    },
+    {
+      "lemma": "نەزەرىيە",
+      "count": 10
+    },
+    {
+      "lemma": "ئەيىبلە",
+      "count": 10
+    },
+    {
+      "lemma": "ھېچقانداق",
+      "count": 9
+    },
+    {
+      "lemma": "پرېزىدېنت",
+      "count": 9
+    },
+    {
+      "lemma": "سەۋەبلىك",
+      "count": 9
+    },
+    {
+      "lemma": "ئاۋسترالىيە",
+      "count": 9
+    },
+    {
+      "lemma": "توختى",
+      "count": 9
+    },
+    {
+      "lemma": "ئېگىزلىك",
+      "count": 9
+    },
+    {
+      "lemma": "ھاۋارايى",
+      "count": 9
+    },
+    {
+      "lemma": "كۆرۈن",
+      "count": 9
+    },
+    {
+      "lemma": "ئەنگلىيە",
+      "count": 9
+    },
+    {
+      "lemma": "ئۆگەن",
+      "count": 9
+    },
+    {
+      "lemma": "شىۋېتسىيە",
+      "count": 8
+    },
+    {
+      "lemma": "ساقلىنىش",
+      "count": 8
+    },
+    {
+      "lemma": "ئۆزگىرىش",
+      "count": 8
+    },
+    {
+      "lemma": "قالدۇر",
+      "count": 8
+    },
+    {
+      "lemma": "دېيىل",
+      "count": 8
+    }
+  ],
+  "top_missed_forms": [
+    {
+      "form": "ئىدى",
+      "count": 56
+    },
+    {
+      "form": "مۇمكىن",
+      "count": 50
+    },
+    {
+      "form": "بولغان",
+      "count": 44
+    },
+    {
+      "form": "يۇقىرى",
+      "count": 24
+    },
+    {
+      "form": "ھېسابلىنىدۇ",
+      "count": 19
+    },
+    {
+      "form": "مەدەنىيەت",
+      "count": 17
+    },
+    {
+      "form": "بولغاچقا",
+      "count": 15
+    },
+    {
+      "form": "شۇنداقلا",
+      "count": 13
+    },
+    {
+      "form": "سۈنئىي",
+      "count": 13
+    },
+    {
+      "form": "ئۇچرىغان",
+      "count": 12
+    },
+    {
+      "form": "بىرى",
+      "count": 12
+    },
+    {
+      "form": "ئۆگىنىش",
+      "count": 12
+    },
+    {
+      "form": "ھەمراھ",
+      "count": 11
+    },
+    {
+      "form": "بېرىدۇ",
+      "count": 11
+    },
+    {
+      "form": "بىردىنبىر",
+      "count": 11
+    },
+    {
+      "form": "ئىچىگە",
+      "count": 11
+    },
+    {
+      "form": "ب",
+      "count": 10
+    },
+    {
+      "form": "ئوخشىمىغان",
+      "count": 10
+    },
+    {
+      "form": "ھېچقانداق",
+      "count": 9
+    },
+    {
+      "form": "سەۋەبلىك",
+      "count": 9
+    },
+    {
+      "form": "ھاۋارايى",
+      "count": 9
+    },
+    {
+      "form": "ھەرىكەت",
+      "count": 9
+    },
+    {
+      "form": "ياپونىيە",
+      "count": 8
+    },
+    {
+      "form": "كومپيۇتېر",
+      "count": 8
+    },
+    {
+      "form": "دېگۈدەك",
+      "count": 8
+    },
+    {
+      "form": "ئوخشاشلا",
+      "count": 7
+    },
+    {
+      "form": "تەنھەرىكەت",
+      "count": 7
+    },
+    {
+      "form": "شەھىرى",
+      "count": 7
+    },
+    {
+      "form": "ھەققىدىكى",
+      "count": 7
+    },
+    {
+      "form": "ھەرىكىتى",
+      "count": 7
+    },
+    {
+      "form": "جىددىي",
+      "count": 7
+    },
+    {
+      "form": "د",
+      "count": 7
+    },
+    {
+      "form": "سىستېمىسى",
+      "count": 7
+    },
+    {
+      "form": "پادىشاھ",
+      "count": 7
+    },
+    {
+      "form": "ئوخشىمايدۇ",
+      "count": 7
+    },
+    {
+      "form": "ئېگىز",
+      "count": 7
+    },
+    {
+      "form": "شىۋېتسىيە",
+      "count": 6
+    },
+    {
+      "form": "دېگەن",
+      "count": 6
+    },
+    {
+      "form": "بېرىش",
+      "count": 6
+    },
+    {
+      "form": "ساقلىنىش",
+      "count": 6
+    },
+    {
+      "form": "ئاۋسترالىيە",
+      "count": 6
+    },
+    {
+      "form": "ت",
+      "count": 6
+    },
+    {
+      "form": "فىرانسىيە",
+      "count": 6
+    },
+    {
+      "form": "ئاتىلىدىغان",
+      "count": 6
+    },
+    {
+      "form": "غا",
+      "count": 6
+    },
+    {
+      "form": "ئېگىزلىكى",
+      "count": 6
+    },
+    {
+      "form": "ساقلىنىپ",
+      "count": 6
+    },
+    {
+      "form": "ئەلئېھرام",
+      "count": 6
+    },
+    {
+      "form": "تەبىئىي",
+      "count": 6
+    },
+    {
+      "form": "مەۋھۇم",
+      "count": 6
+    }
+  ],
+  "worst_coverage_sentences": [
+    {
+      "coverage": 0.154,
+      "sentence": "ئەيىبلەنگۈچىلەرنىڭ ئىسىملىرى بابا كانجار، بۇتا كانجار، رامپرو كانجار، گازا كانجار ۋە ۋىشنۇ كانجار."
+    },
+    {
+      "coverage": 0.25,
+      "sentence": "غەليانچىلار پادىشاھ ۋە خانىشنىڭ پەيتونىنىڭ دېرىزىسىنى زورلاپ ئاچقۇزدى."
+    },
+    {
+      "coverage": 0.333,
+      "sentence": "لاككا سىنگھمۇ چاپپان بوگ باجان تۇتتى. ناخشىچى راجۇ كاندېلۋال ئۇنىڭغا ھەمراھ بولدى."
+    },
+    {
+      "coverage": 0.333,
+      "sentence": "نۇقتىلاش ئانالىزىنىڭ نەتىجىسى ئاممىۋىي توربېكەتتە يوللىنىدۇ."
+    },
+    {
+      "coverage": 0.4,
+      "sentence": "گىيانكارلو فىسىچېللا ماشىنىسىنىڭ كونتروللۇقىنى يوقىتىپ، مۇسابىقە باشلىنىپ ئۇزاق ئۆتمەيلا توختىدى."
+    },
+    {
+      "coverage": 0.429,
+      "sentence": "1960-يىللاردا برېزىنسكى جون ف كېننېدىنىڭ مەسلىھەتچىسى بولۇپ، ئاندىن لىندون ب جونسون ھۆكۈمىتىدە ئىشلىدى."
+    },
+    {
+      "coverage": 0.435,
+      "sentence": "ناخشىچى سانجۇ شارما تۇنجى نومۇرى بىلەن كېچىلىكنى باشلىدى، كەينىدىن جاي شانكار چودخارى چاپپان بوگ باجان تۇتتى. ناخشىچى را"
+    },
+    {
+      "coverage": 0.438,
+      "sentence": "1884-يىلى، تېسلا ئامېرىكا قوشما شتاتلىرىغا كۆچۈپ بېرىپ، نيۇ-يورك شەھىرىدىكى ئېدىسون شىركىتىنىڭ خىزمىتىنى قوبۇل قىلدى."
+    },
+    {
+      "coverage": 0.455,
+      "sentence": "Scotturb 403 ئاپتوبۇسى ئارىلىقتا كابو دا روكادا توختاپ، سىنتراغا قەرەللىك قاتنايدۇ."
+    },
+    {
+      "coverage": 0.455,
+      "sentence": "گىرېتسىيەدىكى كرېت ۋە سانتورىنى شەھەرلىرىنىڭ مىنوئان ئۆيلىرىدە يۇندا سىستېمىسى قالدۇقلىرى بايقالدى."
+    }
+  ],
+  "disambig_source_counts": {
+    "dedup": 6935,
+    "punct": 3000,
+    "model_based": 6731,
+    "fallback": 1431,
+    "rule_based_POS_weak": 152,
+    "rule_based_NEG": 2729,
+    "rule_based_POS_strong": 4
+  },
+  "disambig_source_fractions": {
+    "dedup": 0.3305,
+    "punct": 0.143,
+    "model_based": 0.3208,
+    "fallback": 0.0682,
+    "rule_based_POS_weak": 0.0072,
+    "rule_based_NEG": 0.1301,
+    "rule_based_POS_strong": 0.0002
+  },
+  "fallback_forms": [
+    {
+      "form": "ھاۋارايى",
+      "count": 9
+    },
+    {
+      "form": "غا",
+      "count": 6
+    },
+    {
+      "form": "ئەلئېھرام",
+      "count": 6
+    },
+    {
+      "form": "دا",
+      "count": 5
+    },
+    {
+      "form": "گە",
+      "count": 5
+    },
+    {
+      "form": "كانجار",
+      "count": 5
+    },
+    {
+      "form": "ئاتا",
+      "count": 5
+    },
+    {
+      "form": "چ",
+      "count": 4
+    },
+    {
+      "form": "يەرتەۋرەش",
+      "count": 4
+    },
+    {
+      "form": "باجان",
+      "count": 4
+    },
+    {
+      "form": "مولۇن",
+      "count": 4
+    },
+    {
+      "form": "غەليانچىلار",
+      "count": 4
+    },
+    {
+      "form": "قامدايدىغان",
+      "count": 4
+    },
+    {
+      "form": "سۇب",
+      "count": 4
+    },
+    {
+      "form": "بولىدىكەن",
+      "count": 4
+    },
+    {
+      "form": "سۇنداربانس",
+      "count": 4
+    },
+    {
+      "form": "ئوياپوك",
+      "count": 4
+    },
+    {
+      "form": "كاتالان",
+      "count": 4
+    },
+    {
+      "form": "دىيابېت",
+      "count": 3
+    },
+    {
+      "form": "سىمىنوف",
+      "count": 3
+    },
+    {
+      "form": "ئاياغلاشتۇردى",
+      "count": 3
+    },
+    {
+      "form": "دىيۇم",
+      "count": 3
+    },
+    {
+      "form": "كەمىدە",
+      "count": 3
+    },
+    {
+      "form": "ئىشتاتىنىڭ",
+      "count": 3
+    },
+    {
+      "form": "ئوتتۇرىھال",
+      "count": 3
+    },
+    {
+      "form": "چاپپان",
+      "count": 3
+    },
+    {
+      "form": "بوگ",
+      "count": 3
+    },
+    {
+      "form": "ھۇھن",
+      "count": 3
+    },
+    {
+      "form": "لۇنا",
+      "count": 3
+    },
+    {
+      "form": "ئېلىزابېت",
+      "count": 3
+    },
+    {
+      "form": "تېجەپ",
+      "count": 3
+    },
+    {
+      "form": "خىتابنامىسى",
+      "count": 3
+    },
+    {
+      "form": "چارلېز",
+      "count": 3
+    },
+    {
+      "form": "يانى",
+      "count": 3
+    },
+    {
+      "form": "لۇئىس",
+      "count": 3
+    },
+    {
+      "form": "قاندۇرۇش",
+      "count": 3
+    },
+    {
+      "form": "بېقىپ",
+      "count": 3
+    },
+    {
+      "form": "بىيولوگىيەلىك",
+      "count": 3
+    },
+    {
+      "form": "زاڭزۇ",
+      "count": 3
+    },
+    {
+      "form": "قۇندالىنى",
+      "count": 3
+    },
+    {
+      "form": "ئامازون",
+      "count": 3
+    },
+    {
+      "form": "ۋاتىكان",
+      "count": 3
+    },
+    {
+      "form": "ئەنئەنىۋىي",
+      "count": 3
+    },
+    {
+      "form": "ئاسارە",
+      "count": 3
+    },
+    {
+      "form": "كاسابلانكا",
+      "count": 3
+    },
+    {
+      "form": "فوندستېرلىڭ",
+      "count": 3
+    },
+    {
+      "form": "سانت",
+      "count": 3
+    },
+    {
+      "form": "سافارى",
+      "count": 3
+    },
+    {
+      "form": "مولدوۋانىڭ",
+      "count": 3
+    },
+    {
+      "form": "پورتۇگال",
+      "count": 3
+    }
+  ],
+  "n_ambiguous_tokens": 9616,
+  "ambiguous_token_fraction": 0.5348,
+  "candidate_count_distribution": {
+    "1": 11366,
+    "2": 5495,
+    "3": 2262,
+    "4": 836,
+    "5": 384,
+    "6": 427,
+    "7": 123,
+    "8": 26,
+    "9": 43,
+    "10": 3,
+    "11": 2,
+    "12": 15
+  },
+  "pos_distribution": {
+    "Noun": 8033,
+    "Standard verb": 3315,
+    "Punctuation": 3000,
+    "Adjective": 2431,
+    "Adverb": 654,
+    "Postposition": 612,
+    "Numeral": 601,
+    "Co-ordinating conjunction": 596,
+    "Pronoun": 548,
+    "Proper noun": 410,
+    "Determiner": 299,
+    "Future verbal adjective": 195,
+    "BARB": 113,
+    "Copula": 83,
+    "Conjunctive adverb": 42,
+    "Comparative": 18,
+    "Sub-ordinating conjunction": 18,
+    "Past gerund": 4,
+    "Third person plural possessive": 4,
+    "Altres": 2,
+    "Interjection": 2,
+    "Aorist": 2
+  },
+  "deprel_distribution": {
+    "punct": 3009,
+    "amod": 2368,
+    "nmod": 1797,
+    "nsubj": 1774,
+    "obj": 1510,
+    "conj": 1285,
+    "advmod": 1073,
+    "root": 1012,
+    "advcl": 951,
+    "case:poss": 840,
+    "cc": 781,
+    "case:dat": 753,
+    "case:loc": 728,
+    "nummod": 591,
+    "fixed": 502,
+    "det": 476,
+    "cop": 387,
+    "case:abl": 347,
+    "aux": 325,
+    "post": 200,
+    "instr:post": 159,
+    "appos": 59,
+    "discourse": 44,
+    "cop:zero": 9,
+    "inter:post": 1,
+    "case": 1
+  },
+  "translated": false,
+  "n_translation_errors": null,
+  "translation_error_rate": null
+}
