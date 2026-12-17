@@ -1,0 +1,254 @@
+{
+  "n_boot": 10000,
+  "scores": {
+    "Ministral-3-8B|C0": {
+      "chrfpp": 16.7,
+      "comet": 0.4904
+    },
+    "Ministral-3-8B|C0S": {
+      "chrfpp": 29.98,
+      "comet": 0.6859
+    },
+    "Ministral-3-8B|C1": {
+      "chrfpp": 28.22,
+      "comet": 0.6585
+    },
+    "Ministral-3-8B|C7": {
+      "chrfpp": 25.65,
+      "comet": 0.6471
+    },
+    "Ministral-3-8B|C3L": {
+      "chrfpp": 29.6,
+      "comet": 0.6863
+    },
+    "Gemma-4-E2B|C0": {
+      "chrfpp": 16.48,
+      "comet": 0.4935
+    },
+    "Gemma-4-E2B|C0S": {
+      "chrfpp": 34.07,
+      "comet": 0.7236
+    },
+    "Gemma-4-E2B|C1": {
+      "chrfpp": 34.27,
+      "comet": 0.7124
+    },
+    "Gemma-4-E2B|C7": {
+      "chrfpp": 35.42,
+      "comet": 0.7312
+    },
+    "Gemma-4-E2B|C3L": {
+      "chrfpp": 36.79,
+      "comet": 0.7475
+    },
+    "Gemma-4-E4B|C0": {
+      "chrfpp": 25.71,
+      "comet": 0.6341
+    },
+    "Gemma-4-E4B|C0S": {
+      "chrfpp": 41.94,
+      "comet": 0.8043
+    },
+    "Gemma-4-E4B|C7": {
+      "chrfpp": 41.84,
+      "comet": 0.7961
+    },
+    "Gemma-4-E4B|C3L": {
+      "chrfpp": 42.86,
+      "comet": 0.8078
+    }
+  },
+  "behavior": {
+    "Ministral-3-8B|C0": {
+      "len_capped": 47,
+      "preamble": 0,
+      "avg_out_tok": 319
+    },
+    "Ministral-3-8B|C0S": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 39
+    },
+    "Ministral-3-8B|C1": {
+      "len_capped": 2,
+      "preamble": 1,
+      "avg_out_tok": 60
+    },
+    "Ministral-3-8B|C7": {
+      "len_capped": 37,
+      "preamble": 8,
+      "avg_out_tok": 135
+    },
+    "Ministral-3-8B|C3L": {
+      "len_capped": 13,
+      "preamble": 3,
+      "avg_out_tok": 81
+    },
+    "Gemma-4-E2B|C0": {
+      "len_capped": 75,
+      "preamble": 33,
+      "avg_out_tok": 376
+    },
+    "Gemma-4-E2B|C0S": {
+      "len_capped": 1,
+      "preamble": 0,
+      "avg_out_tok": 28
+    },
+    "Gemma-4-E2B|C1": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 28
+    },
+    "Gemma-4-E2B|C7": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 28
+    },
+    "Gemma-4-E2B|C3L": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 28
+    },
+    "Gemma-4-E4B|C0": {
+      "len_capped": 2,
+      "preamble": 318,
+      "avg_out_tok": 193
+    },
+    "Gemma-4-E4B|C0S": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 27
+    },
+    "Gemma-4-E4B|C7": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29
+    },
+    "Gemma-4-E4B|C3L": {
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29
+    }
+  },
+  "contrasts": {
+    "Ministral-3-8B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "delta": 13.29,
+      "ci_lo": 12.87,
+      "ci_hi": 13.72,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "delta": -4.33,
+      "ci_lo": -5.08,
+      "ci_hi": -3.59,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "delta": -0.38,
+      "ci_lo": -1.06,
+      "ci_hi": 0.29,
+      "p": 0.2684
+    },
+    "Ministral-3-8B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline vs zero-shot)",
+      "delta": 8.96,
+      "ci_lo": 8.26,
+      "ci_hi": 9.66,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "delta": 3.95,
+      "ci_lo": 3.19,
+      "ci_hi": 4.72,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C1−C0S": {
+      "desc": "C1 − C0S (roles vs C0-strict)",
+      "delta": -1.77,
+      "ci_lo": -2.25,
+      "ci_hi": -1.3,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "delta": 17.59,
+      "ci_lo": 17.0,
+      "ci_hi": 18.15,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "delta": 1.35,
+      "ci_lo": 0.8,
+      "ci_hi": 1.94,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "delta": 2.72,
+      "ci_lo": 2.18,
+      "ci_hi": 3.33,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline vs zero-shot)",
+      "delta": 18.94,
+      "ci_lo": 18.46,
+      "ci_hi": 19.44,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "delta": 1.37,
+      "ci_lo": 1.03,
+      "ci_hi": 1.72,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C1−C0S": {
+      "desc": "C1 − C0S (roles vs C0-strict)",
+      "delta": 0.2,
+      "ci_lo": -0.26,
+      "ci_hi": 0.73,
+      "p": 0.435
+    },
+    "Gemma-4-E4B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "delta": 16.23,
+      "ci_lo": 15.54,
+      "ci_hi": 16.89,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "delta": -0.11,
+      "ci_lo": -0.59,
+      "ci_hi": 0.39,
+      "p": 0.672
+    },
+    "Gemma-4-E4B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "delta": 0.91,
+      "ci_lo": 0.45,
+      "ci_hi": 1.38,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline vs zero-shot)",
+      "delta": 16.12,
+      "ci_lo": 15.4,
+      "ci_hi": 16.83,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "delta": 1.02,
+      "ci_lo": 0.67,
+      "ci_hi": 1.35,
+      "p": 0.0
+    }
+  }
+}
