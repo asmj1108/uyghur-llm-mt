@@ -1,0 +1,385 @@
+{
+  "n_boot": 10000,
+  "split": "devtest",
+  "scores": {
+    "Ministral-3-8B|C0": {
+      "n": 1012,
+      "chrfpp": 16.61,
+      "comet": 0.4896
+    },
+    "Ministral-3-8B|C0S": {
+      "n": 1012,
+      "chrfpp": 29.66,
+      "comet": 0.6808
+    },
+    "Ministral-3-8B|C7": {
+      "n": 1012,
+      "chrfpp": 25.4,
+      "comet": 0.6483
+    },
+    "Ministral-3-8B|C3L": {
+      "n": 1012,
+      "chrfpp": 29.66,
+      "comet": 0.6885
+    },
+    "Gemma-4-E2B|C0": {
+      "n": 1012,
+      "chrfpp": 16.41,
+      "comet": 0.4958
+    },
+    "Gemma-4-E2B|C0S": {
+      "n": 1012,
+      "chrfpp": 33.78,
+      "comet": 0.7157
+    },
+    "Gemma-4-E2B|C7": {
+      "n": 1012,
+      "chrfpp": 34.94,
+      "comet": 0.7273
+    },
+    "Gemma-4-E2B|C3L": {
+      "n": 1012,
+      "chrfpp": 36.13,
+      "comet": 0.7431
+    },
+    "Qwen3.5-9B|C0": {
+      "n": 1012,
+      "chrfpp": 46.21,
+      "comet": 0.8486
+    },
+    "Qwen3.5-9B|C0S": {
+      "n": 1012,
+      "chrfpp": 46.46,
+      "comet": 0.8482
+    },
+    "Qwen3.5-9B|C7": {
+      "n": 1012,
+      "chrfpp": 47.36,
+      "comet": 0.848
+    },
+    "Qwen3.5-9B|C3L": {
+      "n": 1012,
+      "chrfpp": 47.53,
+      "comet": 0.8517
+    },
+    "Qwen3.5-9B|E4-A": {
+      "n": 1012,
+      "chrfpp": 45.2,
+      "comet": 0.8247
+    }
+  },
+  "behavior": {
+    "Ministral-3-8B|C0": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 65,
+      "preamble": 0,
+      "avg_out_tok": 331,
+      "answered": 1012,
+      "final_words_mean": 168.0,
+      "finals_over_200w": 199
+    },
+    "Ministral-3-8B|C0S": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 41,
+      "answered": 1012,
+      "final_words_mean": 29.0,
+      "finals_over_200w": 0
+    },
+    "Ministral-3-8B|C7": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 62,
+      "preamble": 6,
+      "avg_out_tok": 145,
+      "answered": 1012,
+      "final_words_mean": 79.8,
+      "finals_over_200w": 112
+    },
+    "Ministral-3-8B|C3L": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 18,
+      "preamble": 1,
+      "avg_out_tok": 84,
+      "answered": 1012,
+      "final_words_mean": 50.8,
+      "finals_over_200w": 27
+    },
+    "Gemma-4-E2B|C0": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 80,
+      "preamble": 53,
+      "avg_out_tok": 377,
+      "answered": 1012,
+      "final_words_mean": 199.6,
+      "finals_over_200w": 536
+    },
+    "Gemma-4-E2B|C0S": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 23.0,
+      "finals_over_200w": 0
+    },
+    "Gemma-4-E2B|C7": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 23.4,
+      "finals_over_200w": 0
+    },
+    "Gemma-4-E2B|C3L": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 23.4,
+      "finals_over_200w": 0
+    },
+    "Qwen3.5-9B|C0": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 30,
+      "answered": 1012,
+      "final_words_mean": 23.1,
+      "finals_over_200w": 1
+    },
+    "Qwen3.5-9B|C0S": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 0,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 22.3,
+      "finals_over_200w": 0
+    },
+    "Qwen3.5-9B|C7": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 1,
+      "avg_out_tok": 30,
+      "answered": 1012,
+      "final_words_mean": 23.1,
+      "finals_over_200w": 0
+    },
+    "Qwen3.5-9B|C3L": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 1,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 22.9,
+      "finals_over_200w": 0
+    },
+    "Qwen3.5-9B|E4-A": {
+      "n": 1012,
+      "empty": 0,
+      "episodes_with_calls": 350,
+      "calls_mean": 5.4,
+      "rounds_mean": 2.4,
+      "finish": {
+        "final": 950,
+        "budget_forced": 62
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 0.34,
+        "get_gloss": 3.8,
+        "get_lemma": 0.81,
+        "get_features": 0.17,
+        "get_near_matches": 0.25,
+        "get_syntax": 0.06
+      },
+      "think_chars_mean": null,
+      "final_words_mean": 29.0,
+      "finals_over_200w": 10
+    }
+  },
+  "contrasts": {
+    "Ministral-3-8B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "n": 1012,
+      "delta": 13.05,
+      "ci_lo": 12.65,
+      "ci_hi": 13.45,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline)",
+      "n": 1012,
+      "delta": 8.79,
+      "ci_lo": 8.14,
+      "ci_hi": 9.47,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C3L−C0": {
+      "desc": "C3L − C0 (lemma-keyed dict)",
+      "n": 1012,
+      "delta": 13.06,
+      "ci_lo": 12.45,
+      "ci_hi": 13.67,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "n": 1012,
+      "delta": -4.26,
+      "ci_lo": -4.96,
+      "ci_hi": -3.53,
+      "p": 0.0
+    },
+    "Ministral-3-8B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "n": 1012,
+      "delta": 0.01,
+      "ci_lo": -0.63,
+      "ci_hi": 0.67,
+      "p": 0.9698
+    },
+    "Ministral-3-8B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "n": 1012,
+      "delta": 4.27,
+      "ci_lo": 3.55,
+      "ci_hi": 4.97,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "n": 1012,
+      "delta": 17.37,
+      "ci_lo": 16.9,
+      "ci_hi": 17.85,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline)",
+      "n": 1012,
+      "delta": 18.53,
+      "ci_lo": 18.05,
+      "ci_hi": 19.02,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C3L−C0": {
+      "desc": "C3L − C0 (lemma-keyed dict)",
+      "n": 1012,
+      "delta": 19.72,
+      "ci_lo": 19.22,
+      "ci_hi": 20.23,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "n": 1012,
+      "delta": 1.16,
+      "ci_lo": 0.71,
+      "ci_hi": 1.62,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "n": 1012,
+      "delta": 2.35,
+      "ci_lo": 1.9,
+      "ci_hi": 2.8,
+      "p": 0.0
+    },
+    "Gemma-4-E2B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "n": 1012,
+      "delta": 1.19,
+      "ci_lo": 0.84,
+      "ci_hi": 1.53,
+      "p": 0.0
+    },
+    "Qwen3.5-9B|C0S−C0": {
+      "desc": "C0S − C0 (no-preamble directive)",
+      "n": 1012,
+      "delta": 0.26,
+      "ci_lo": -0.06,
+      "ci_hi": 0.64,
+      "p": 0.1276
+    },
+    "Qwen3.5-9B|C7−C0": {
+      "desc": "C7 − C0 (full pipeline)",
+      "n": 1012,
+      "delta": 1.15,
+      "ci_lo": 0.66,
+      "ci_hi": 1.67,
+      "p": 0.0
+    },
+    "Qwen3.5-9B|C3L−C0": {
+      "desc": "C3L − C0 (lemma-keyed dict)",
+      "n": 1012,
+      "delta": 1.32,
+      "ci_lo": 0.86,
+      "ci_hi": 1.82,
+      "p": 0.0
+    },
+    "Qwen3.5-9B|C7−C0S": {
+      "desc": "C7 − C0S (full pipeline vs C0-strict)",
+      "n": 1012,
+      "delta": 0.89,
+      "ci_lo": 0.45,
+      "ci_hi": 1.34,
+      "p": 0.0
+    },
+    "Qwen3.5-9B|C3L−C0S": {
+      "desc": "C3L − C0S (lemma dict vs C0-strict)",
+      "n": 1012,
+      "delta": 1.07,
+      "ci_lo": 0.65,
+      "ci_hi": 1.5,
+      "p": 0.0
+    },
+    "Qwen3.5-9B|C3L−C7": {
+      "desc": "C3L − C7 (lemma dict vs full pipeline)",
+      "n": 1012,
+      "delta": 0.18,
+      "ci_lo": -0.15,
+      "ci_hi": 0.5,
+      "p": 0.281
+    },
+    "Qwen3.5-9B|E4-A−C0": {
+      "desc": "E4-A − C0 (agency)",
+      "n": 1012,
+      "delta": -1.01,
+      "ci_lo": -1.83,
+      "ci_hi": -0.18,
+      "p": 0.0156
+    },
+    "Qwen3.5-9B|E4-A−C3L": {
+      "desc": "E4-A − C3L (pull vs best push)",
+      "n": 1012,
+      "delta": -2.33,
+      "ci_lo": -3.12,
+      "ci_hi": -1.58,
+      "p": 0.0
+    }
+  },
+  "dictionary_coverage": {
+    "n_content_tokens": 17982,
+    "dict_hits": 14596,
+    "hard_coverage": 0.8117,
+    "near_advisory_tokens": 1574,
+    "dev_hard_coverage": 0.8042,
+    "dev_n_content_tokens": 17159
+  }
+}
