@@ -1,0 +1,292 @@
+{
+  "n_boot": 10000,
+  "cells": {
+    "Gemma-4-E4B": {
+      "C3L": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/../exp3_cross_family/results/gemma-4-e4b-it_c3_dict_lemma.results.jsonl",
+      "E4-A": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-a.results.jsonl",
+      "E4-AS": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-as-notk.results.jsonl",
+      "E4-AT": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-at.results.jsonl"
+    },
+    "Gemma-4-31B": {
+      "C3L": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/../exp3_cross_family/results/gemma-4-31b-it_c3_dict_lemma.results.jsonl",
+      "E4-A": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-31b-it_e4-a.results.jsonl",
+      "E4-AS": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-31b-it_e4-as.results.jsonl",
+      "E4-AT": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-31b-it_e4-at.results.jsonl"
+    }
+  },
+  "legacy": {
+    "Gemma-4-E4B": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-as.results.jsonl"
+  },
+  "scores": {
+    "Gemma-4-E4B|C3L": {
+      "chrfpp": 42.86,
+      "comet": 0.8078
+    },
+    "Gemma-4-E4B|E4-A": {
+      "chrfpp": 38.12,
+      "comet": 0.7731
+    },
+    "Gemma-4-E4B|E4-AS": {
+      "chrfpp": 39.66,
+      "comet": 0.7803
+    },
+    "Gemma-4-E4B|E4-AT": {
+      "chrfpp": 41.34,
+      "comet": 0.7926
+    },
+    "Gemma-4-31B|C3L": {
+      "chrfpp": 51.17,
+      "comet": 0.8648
+    },
+    "Gemma-4-31B|E4-A": {
+      "chrfpp": 50.81,
+      "comet": 0.8606
+    },
+    "Gemma-4-31B|E4-AS": {
+      "chrfpp": 51.04,
+      "comet": 0.8605
+    },
+    "Gemma-4-31B|E4-AT": {
+      "chrfpp": 52.28,
+      "comet": 0.8688
+    }
+  },
+  "contrasts": {
+    "Gemma-4-E4B|E4-AS − E4-A (sampling change, thinking OFF)": {
+      "delta": 1.54,
+      "ci_lo": 0.81,
+      "ci_hi": 2.32,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|E4-AT − E4-AS (clean thinking effect)": {
+      "delta": 1.68,
+      "ci_lo": 1.16,
+      "ci_hi": 2.19,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|E4-AS − C3L (sampling decode vs lean push)": {
+      "delta": -3.19,
+      "ci_lo": -3.71,
+      "ci_hi": -2.69,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|E4-AT − C3L (thinking pull vs lean push)": {
+      "delta": -1.52,
+      "ci_lo": -1.96,
+      "ci_hi": -1.07,
+      "p": 0.0
+    },
+    "Gemma-4-E4B|E4-AT − E4-A (confounded contrast, for reference)": {
+      "delta": 3.22,
+      "ci_lo": 2.41,
+      "ci_hi": 4.09,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-AS − E4-A (sampling change, thinking OFF)": {
+      "delta": 0.23,
+      "ci_lo": -0.26,
+      "ci_hi": 0.73,
+      "p": 0.3596
+    },
+    "Gemma-4-31B|E4-AT − E4-AS (clean thinking effect)": {
+      "delta": 1.25,
+      "ci_lo": 0.73,
+      "ci_hi": 1.76,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-AS − C3L (sampling decode vs lean push)": {
+      "delta": -0.13,
+      "ci_lo": -0.58,
+      "ci_hi": 0.3,
+      "p": 0.548
+    },
+    "Gemma-4-31B|E4-AT − C3L (thinking pull vs lean push)": {
+      "delta": 1.11,
+      "ci_lo": 0.64,
+      "ci_hi": 1.56,
+      "p": 0.0
+    },
+    "Gemma-4-31B|E4-AT − E4-A (confounded contrast, for reference)": {
+      "delta": 1.48,
+      "ci_lo": 0.86,
+      "ci_hi": 2.11,
+      "p": 0.0
+    }
+  },
+  "behavior": {
+    "Gemma-4-E4B|E4-A": {
+      "n": 997,
+      "calls_mean": 1.5,
+      "rounds_mean": 2.5,
+      "episodes_with_calls": 184,
+      "finish": {
+        "final": 997
+      },
+      "empty_translations": 0,
+      "final_words_mean": 27.3,
+      "final_words_p95": 41.19999999999993,
+      "tool_mix": {
+        "get_word_list": 183,
+        "get_gloss": 1266,
+        "get_syntax": 5,
+        "get_near_matches": 6,
+        "get_lemma": 9
+      }
+    },
+    "Gemma-4-E4B|E4-AS": {
+      "n": 997,
+      "calls_mean": 1.7,
+      "rounds_mean": 2.6,
+      "episodes_with_calls": 211,
+      "finish": {
+        "final": 950,
+        "budget_forced": 47
+      },
+      "empty_translations": 0,
+      "final_words_mean": 23.4,
+      "final_words_p95": 38.0,
+      "tool_mix": {
+        "get_word_list": 209,
+        "get_gloss": 1511,
+        "get_near_matches": 6,
+        "get_lemma": 6,
+        "get_syntax": 1
+      }
+    },
+    "Gemma-4-E4B|E4-AT": {
+      "n": 997,
+      "calls_mean": 7.8,
+      "rounds_mean": 5.6,
+      "episodes_with_calls": 967,
+      "finish": {
+        "final": 793,
+        "budget_forced": 204
+      },
+      "empty_translations": 0,
+      "final_words_mean": 23.1,
+      "final_words_p95": 37.19999999999993,
+      "tool_mix": {
+        "get_word_list": 944,
+        "get_syntax": 576,
+        "get_gloss": 5820,
+        "get_near_matches": 121,
+        "get_features": 36,
+        "get_lemma": 304
+      }
+    },
+    "Gemma-4-31B|E4-A": {
+      "n": 997,
+      "calls_mean": 19.6,
+      "rounds_mean": 5.6,
+      "episodes_with_calls": 992,
+      "finish": {
+        "final": 642,
+        "budget_forced": 355
+      },
+      "empty_translations": 0,
+      "final_words_mean": 24.2,
+      "final_words_p95": 38.0,
+      "tool_mix": {
+        "get_word_list": 992,
+        "get_syntax": 342,
+        "get_gloss": 12756,
+        "get_lemma": 2650,
+        "get_near_matches": 1072,
+        "get_features": 1716
+      }
+    },
+    "Gemma-4-31B|E4-AS": {
+      "n": 997,
+      "calls_mean": 15.5,
+      "rounds_mean": 4.3,
+      "episodes_with_calls": 992,
+      "finish": {
+        "final": 250,
+        "budget_forced": 747
+      },
+      "empty_translations": 0,
+      "final_words_mean": 23.2,
+      "final_words_p95": 37.0,
+      "tool_mix": {
+        "get_word_list": 992,
+        "get_syntax": 160,
+        "get_gloss": 11566,
+        "get_lemma": 1576,
+        "get_near_matches": 407,
+        "get_features": 737
+      }
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 997,
+      "calls_mean": 6.8,
+      "rounds_mean": 3.7,
+      "episodes_with_calls": 980,
+      "finish": {
+        "final": 881,
+        "budget_forced": 116
+      },
+      "empty_translations": 0,
+      "final_words_mean": 22.1,
+      "final_words_p95": 36.0,
+      "tool_mix": {
+        "get_word_list": 980,
+        "get_gloss": 4152,
+        "get_lemma": 717,
+        "get_syntax": 345,
+        "get_near_matches": 341,
+        "get_features": 237
+      }
+    }
+  },
+  "leak_check": {
+    "Gemma-4-E4B|E4-A": {
+      "n": 997,
+      "think_chars_gt0": 0,
+      "think_chars_mean": 0.0,
+      "think_chars_max": 0,
+      "translations_with_channel_syntax": 17
+    },
+    "Gemma-4-E4B|E4-AS": {
+      "n": 997,
+      "think_chars_gt0": 79,
+      "think_chars_mean": 148.9,
+      "think_chars_max": 4175,
+      "translations_with_channel_syntax": 0
+    },
+    "Gemma-4-E4B|E4-AT": {
+      "n": 997,
+      "think_chars_gt0": 997,
+      "think_chars_mean": 8263.4,
+      "think_chars_max": 18605,
+      "translations_with_channel_syntax": 0
+    },
+    "Gemma-4-E4B|E4-AS (legacy)": {
+      "n": 997,
+      "think_chars_gt0": 74,
+      "think_chars_mean": 135.5,
+      "think_chars_max": 4307,
+      "translations_with_channel_syntax": 0
+    },
+    "Gemma-4-31B|E4-A": {
+      "n": 997,
+      "think_chars_gt0": 992,
+      "think_chars_mean": 75.6,
+      "think_chars_max": 126,
+      "translations_with_channel_syntax": 0
+    },
+    "Gemma-4-31B|E4-AS": {
+      "n": 997,
+      "think_chars_gt0": 992,
+      "think_chars_mean": 45.5,
+      "think_chars_max": 126,
+      "translations_with_channel_syntax": 0
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 997,
+      "think_chars_gt0": 997,
+      "think_chars_mean": 7541.2,
+      "think_chars_max": 30506,
+      "translations_with_channel_syntax": 0
+    }
+  }
+}

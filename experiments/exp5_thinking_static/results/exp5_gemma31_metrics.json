@@ -1,0 +1,116 @@
+{
+  "model": "Gemma-4-31B",
+  "cells": {
+    "C0": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-31b-it_c0_baseline.results.jsonl",
+    "C3L": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-31b-it_c3_dict_lemma.results.jsonl",
+    "C0-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-31b-it_c0_baseline_thinkrec.results.jsonl",
+    "C3L-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-31b-it_c3_dict_lemma_thinkrec.results.jsonl",
+    "E4-A": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-31b-it_e4-a.results.jsonl",
+    "E4-AT": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-31b-it_e4-at.results.jsonl"
+  },
+  "n_boot": 10000,
+  "scores": {
+    "C0": {
+      "chrfpp": 50.2,
+      "comet": 0.8556
+    },
+    "C3L": {
+      "chrfpp": 51.17,
+      "comet": 0.8648
+    },
+    "C0-T": {
+      "chrfpp": 45.54,
+      "comet": 0.8337
+    },
+    "C3L-T": {
+      "chrfpp": 51.76,
+      "comet": 0.868
+    },
+    "E4-A": {
+      "chrfpp": 50.81,
+      "comet": 0.8606
+    },
+    "E4-AT": {
+      "chrfpp": 52.28,
+      "comet": 0.8688
+    }
+  },
+  "contrasts": {
+    "E4-AT − C3L-T (thinking pull vs thinking push)": {
+      "delta": 0.52,
+      "ci_lo": 0.06,
+      "ci_hi": 0.96,
+      "p": 0.0296
+    },
+    "E4-AT − C0-T (thinking agent vs thinking baseline)": {
+      "delta": 6.74,
+      "ci_lo": 5.63,
+      "ci_hi": 7.82,
+      "p": 0.0
+    },
+    "C3L-T − C3L (thinking on the lean push)": {
+      "delta": 0.59,
+      "ci_lo": 0.21,
+      "ci_hi": 0.98,
+      "p": 0.0034
+    },
+    "C0-T − C0 (thinking on the baseline)": {
+      "delta": -4.66,
+      "ci_lo": -5.73,
+      "ci_hi": -3.57,
+      "p": 0.0
+    },
+    "E4-AT − E4-A (thinking effect in agent mode)": {
+      "delta": 1.48,
+      "ci_lo": 0.86,
+      "ci_hi": 2.11,
+      "p": 0.0
+    },
+    "DID [C3L-T−C0-T]−[C3L−C0]": {
+      "delta": 5.25,
+      "ci_lo": 4.14,
+      "ci_hi": 6.37,
+      "p": 0.0
+    }
+  },
+  "thinking_stats_answered": {
+    "C0-T": {
+      "n": 997,
+      "answered_rate": 0.997,
+      "length_capped": 3,
+      "answered": 994,
+      "looping_reasoning_answered": 2,
+      "looping_answer_answered": 0,
+      "reasoning_chars_answered_mean": 2589,
+      "reasoning_chars_answered_p50": 2332,
+      "reasoning_chars_answered_p95": 4121.0,
+      "reasoning_chars_answered_max": 24754
+    },
+    "C3L-T": {
+      "n": 997,
+      "answered_rate": 0.998,
+      "length_capped": 2,
+      "answered": 995,
+      "looping_reasoning_answered": 6,
+      "looping_answer_answered": 0,
+      "reasoning_chars_answered_mean": 3181,
+      "reasoning_chars_answered_p50": 2802,
+      "reasoning_chars_answered_p95": 6052.8,
+      "reasoning_chars_answered_max": 21048
+    }
+  },
+  "gloss_citations_answered": {
+    "C0-T": {
+      "answered_episodes_with_reasoning": 994,
+      "citation_rate": 0.996,
+      "distinct_citations_mean": 7.1,
+      "cited_and_in_translation": 0.877
+    },
+    "C3L-T": {
+      "answered_episodes_with_reasoning": 995,
+      "citation_rate": 0.999,
+      "distinct_citations_mean": 10.5,
+      "cited_and_in_translation": 0.892
+    }
+  }
+}
