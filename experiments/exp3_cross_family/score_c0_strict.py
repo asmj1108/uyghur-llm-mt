@@ -1,5 +1,6 @@
 """
-score_c0_strict.py - C0-strict (C0S) follow-up analysis on FLORES dev (997).
+score_c0_strict.py - C0-strict (C0S) follow-up analysis on FLORES dev (997),
+all 15 dense models from Experiments 2 & 3.
 
 C0S ("c0_strict") = the exact C0 prompt with ONLY the no-preamble directive
 added before '### English Translation:':
@@ -12,8 +13,10 @@ Guidance block, so C0S separates the *directive/preamble* effect from the
 *linguistic content* effect. It is scored against the existing dev cells
 C0, C1, C7 and C3L (whichever exist for the model).
 
-Cells are read from exp3_cross_family/results/ (the C0S cell is written
-there by run_exp3_cross_family.py --conditions C0S: <tag>_c0_strict.*).
+The C0S cell is written by run_exp3_cross_family.py --conditions C0S into
+exp3_cross_family/results/<tag>_c0_strict.*; the pre-existing cells live in
+exp3_cross_family/results/ (the 10 cross-family models) and in
+exp2_model_scaling/results/ (the 5 Qwen3.5 sizes), so both dirs are searched.
 Nothing is regenerated or overwritten here.
 
 Run in the SCORING env (needs sacrebleu + comet):
@@ -22,8 +25,8 @@ Run in the SCORING env (needs sacrebleu + comet):
   "$TMPDIR/scoring/bin/python" -u experiments/exp3_cross_family/score_c0_strict.py --no-comet
 
 Outputs:
-  results/c0_strict_metrics.json
-  results/c0_strict_summary.md
+  results/c0_strict_all15_metrics.json
+  results/c0_strict_all15_summary.md
 """
 
 import argparse
@@ -39,11 +42,26 @@ from significance import _segment_stats, _corpus_from_stats  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E3 = os.path.join(HERE, "results")
+E2 = os.path.join(HERE, "..", "exp2_model_scaling", "results")
 
+# label -> (family, results tag = model_id.split("/")[-1].lower()), in the
+# Exp 2 / Exp 3 reporting order
 MODELS = {
-    "Ministral-3-8B": "ministral-3-8b-instruct-2512-bf16",
-    "Gemma-4-E2B": "gemma-4-e2b-it",
-    "Gemma-4-E4B": "gemma-4-e4b-it",
+    "Qwen3.5-0.8B": ("Qwen3.5", "qwen3.5-0.8b"),
+    "Qwen3.5-2B": ("Qwen3.5", "qwen3.5-2b"),
+    "Qwen3.5-4B": ("Qwen3.5", "qwen3.5-4b"),
+    "Qwen3.5-9B": ("Qwen3.5", "qwen3.5-9b"),
+    "Qwen3.5-27B": ("Qwen3.5", "qwen3.5-27b"),
+    "Llama-3.2-1B": ("Llama 3", "llama-3.2-1b-instruct"),
+    "Llama-3.2-3B": ("Llama 3", "llama-3.2-3b-instruct"),
+    "Llama-3.1-8B": ("Llama 3", "llama-3.1-8b-instruct"),
+    "Ministral-3-3B": ("Ministral 3", "ministral-3-3b-instruct-2512-bf16"),
+    "Ministral-3-8B": ("Ministral 3", "ministral-3-8b-instruct-2512-bf16"),
+    "Ministral-3-14B": ("Ministral 3", "ministral-3-14b-instruct-2512-bf16"),
+    "Gemma-4-E2B": ("Gemma 4", "gemma-4-e2b-it"),
+    "Gemma-4-E4B": ("Gemma 4", "gemma-4-e4b-it"),
+    "Gemma-4-12B": ("Gemma 4", "gemma-4-12b-it"),
+    "Gemma-4-31B": ("Gemma 4", "gemma-4-31b-it"),
 }
 
 # condition label -> results filename (only cells that exist are scored)
@@ -55,17 +73,28 @@ COND_FILES = {
     "C3L": "{tag}_c3_dict_lemma.results.jsonl",
 }
 
-# candidate contrast pairs, in reporting order (a, b, description)
+# request order for tables
+COND_ORDER = ["C0", "C0S", "C1", "C7", "C3L"]
+
+# contrast pairs (a, b, description) — delta is B − A
 CONTRASTS = [
     ("C0", "C0S", "C0S − C0 (no-preamble directive)"),
     ("C0S", "C7", "C7 − C0S (full pipeline vs C0-strict)"),
-    ("C0S", "C3L", "C3L − C0S (lemma dict vs C0-strict)"),
-    ("C0", "C7", "C7 − C0 (full pipeline vs zero-shot)"),
-    ("C7", "C3L", "C3L − C7 (lemma dict vs full pipeline)"),
     ("C0S", "C1", "C1 − C0S (roles vs C0-strict)"),
+    ("C0S", "C3L", "C3L − C0S (lemma dict vs C0-strict)"),
 ]
 
 PREAMBLE_PREFIXES = ("Here is", "Here's", "Sure", "Of course")
+
+
+def find_cell(tag, cond):
+    """First existing results file for (tag, cond) across the exp3/exp2 dirs."""
+    pattern = COND_FILES[cond]
+    for d in (E3, E2):
+        path = os.path.join(d, pattern.format(tag=tag))
+        if os.path.exists(path):
+            return path
+    return None
 
 
 def load_run(path):
@@ -82,7 +111,9 @@ def load_run(path):
             refs.append(r["reference"].strip())
             srcs.append(r["sentence"].strip())
             n_len += r.get("finish_reason") == "length"
-            n_pre += t.startswith(PREAMBLE_PREFIXES)
+            # Ministral emits a curly apostrophe ("Here’s the translation:");
+            # normalise U+2019 -> ASCII ' before the prefix check.
+            n_pre += t.replace("\u2019", "'").startswith(PREAMBLE_PREFIXES)
             toks += r.get("completion_tokens") or 0
     return {"hyps": hyps, "refs": refs, "srcs": srcs, "n": len(hyps),
             "len_capped": n_len, "preamble": n_pre,
@@ -115,10 +146,10 @@ def main():
 
     # ---- discover + load every existing cell ---------------------------------
     runs, stats, missing = {}, {}, []
-    for name, tag in MODELS.items():
-        for cl, pattern in COND_FILES.items():
-            path = os.path.join(E3, pattern.format(tag=tag))
-            if not os.path.exists(path):
+    for name, (_, tag) in MODELS.items():
+        for cl in COND_ORDER:
+            path = find_cell(tag, cl)
+            if path is None:
                 missing.append(f"{name} {cl}")
                 continue
             run = load_run(path)
@@ -180,11 +211,11 @@ def main():
         "scores": {f"{n}|{c}": {"chrfpp": round(scores[(n, c)], 2),
                                 "comet": (round(comets[(n, c)], 4)
                                           if (n, c) in comets else None)}
-                   for n in MODELS for c in COND_FILES if (n, c) in runs},
+                   for n in MODELS for c in COND_ORDER if (n, c) in runs},
         "behavior": {f"{n}|{c}": {"len_capped": runs[(n, c)]["len_capped"],
                                   "preamble": runs[(n, c)]["preamble"],
                                   "avg_out_tok": runs[(n, c)]["avg_out_tok"]}
-                     for n in MODELS for c in COND_FILES if (n, c) in runs},
+                     for n in MODELS for c in COND_ORDER if (n, c) in runs},
         "contrasts": {f"{n}|{b}−{a}": {"desc": v["desc"],
                                         "delta": round(v["delta"], 2),
                                         "ci_lo": round(v["lo"], 2),
@@ -192,33 +223,45 @@ def main():
                                         "p": round(v["p"], 4)}
                       for (n, a, b), v in deltas.items()},
     }
-    with open(os.path.join(E3, "c0_strict_metrics.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(E3, "c0_strict_all15_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 
     # ---- markdown --------------------------------------------------------------
-    has_comet = bool(comets)
-    lines = ["# C0-strict (C0S) — FLORES dev (997 sentences)", "",
+    lines = ["# C0-strict (C0S) — FLORES dev (997 sentences), 15 dense models", "",
              "C0S = the exact C0 prompt plus ONLY the directive "
              "`Provide only the final fluent English translation without "
              "conversational preamble.` (the same line every C1–C7 prompt "
-             "already carries). Scored against the existing dev cells.", ""]
-    for name in MODELS:
-        conds = [c for c in COND_FILES if (name, c) in runs]
-        if not conds:
+             "already carries). Scored against the existing dev cells "
+             "(C0, C1, C7, C3L where they exist). "
+             "`preamble` counts outputs starting with a conversational opener, "
+             "after normalising `’` → `'`.", ""]
+    fams = []
+    for name, (fam, _) in MODELS.items():
+        if fam not in fams:
+            fams.append(fam)
+    for fam in fams:
+        rows = []
+        for name, (f_, _) in MODELS.items():
+            if f_ != fam:
+                continue
+            conds = [c for c in COND_ORDER if (name, c) in runs]
+            if not conds:
+                continue
+            for cl in conds:
+                s = scores[(name, cl)]
+                c = f"{comets[(name, cl)]:.4f}" if (name, cl) in comets else "—"
+                b = out["behavior"][f"{name}|{cl}"]
+                rows.append(f"| {name} | {cl} | {s:.2f} | {c} | "
+                            f"{b['len_capped']} | {b['preamble']} | "
+                            f"{b['avg_out_tok']} |")
+        if not rows:
             continue
-        lines += [f"## {name}", "",
-                  "| Cond | chrF++ | COMET | len-cap | preamble | avg out tok |",
-                  "|" + "|".join(["---"] * 6) + "|"]
-        for cl in conds:
-            s = scores[(name, cl)]
-            c = f"{comets[(name, cl)]:.4f}" if (name, cl) in comets else "—"
-            b = out["behavior"][f"{name}|{cl}"]
-            lines.append(f"| {cl} | {s:.2f} | {c} | {b['len_capped']} | "
-                         f"{b['preamble']} | {b['avg_out_tok']} |")
-        lines.append("")
+        lines += [f"## {fam}", "",
+                  "| Model | Cond | chrF++ | COMET | len-cap | preamble | avg out tok |",
+                  "|" + "|".join(["---"] * 7) + "|"] + rows + [""]
 
     lines += ["## Paired bootstrap contrasts (chrF++, "
-              f"n_boot={args.n_boot})", "",
+              f"n_boot={args.n_boot}, seed=12345)", "",
               "| Model | Contrast | Δ [95% CI] | p |",
               "|" + "|".join(["---"] * 4) + "|"]
     for (name, a, b), v in deltas.items():
@@ -227,10 +270,10 @@ def main():
                      f"[{v['lo']:+.2f}, {v['hi']:+.2f}]{star} | {v['p']:.4f} |")
     lines.append("")
 
-    with open(os.path.join(E3, "c0_strict_summary.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(E3, "c0_strict_all15_summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"[c0s] wrote {os.path.join(E3, 'c0_strict_metrics.json')} "
-          f"+ c0_strict_summary.md")
+    print(f"[c0s] wrote {os.path.join(E3, 'c0_strict_all15_metrics.json')} "
+          f"+ c0_strict_all15_summary.md")
 
 
 if __name__ == "__main__":
