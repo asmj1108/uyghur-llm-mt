@@ -30,11 +30,20 @@ All cells generated on `flores200_dataset/uig_Arab.devtest` from the local pipel
 | C3L | 1012 | 47.53 | 0.8517 | 0 | 1 | 29 |
 | E4-A | 1012 | 45.20 | 0.8247 | — | — | — |
 
+## Gemma-4-31B
+
+| Cond | n | chrF++ | COMET | len-cap | preamble | avg out tok |
+|---|---|---|---|---|---|---|
+| C3L | 1012 | 50.72 | 0.8638 | 0 | 1 | 29 |
+| C3L-T | 1012 | 51.11 | 0.8665 | 1 | 1 | 1111 |
+| E4-AT | 1012 | 51.58 | 0.8673 | — | — | — |
+
 ## Agent behaviour
 
 | Model | Cond | ep w/ calls | calls/ep | rounds/ep | finish | final words | finals >200w | think chars mean |
 |---|---|---|---|---|---|---|---|---|
 | Qwen3.5-9B | E4-A | 350/1012 | 5.4 | 2.4 | budget_forced:62, final:950 | 29 | 10 | None |
+| Gemma-4-31B | E4-AT | 996/1012 | 7.1 | 3.7 | budget_forced:115, final:897 | 22 | 0 | 7788 |
 
 ## Paired bootstrap contrasts (chrF++, n_boot=10000)
 
@@ -60,6 +69,9 @@ All cells generated on `flores200_dataset/uig_Arab.devtest` from the local pipel
 | Qwen3.5-9B | C3L − C7 (lemma dict vs full pipeline) | 1012 | +0.18 [-0.15, +0.50] | 0.2810 |
 | Qwen3.5-9B | E4-A − C0 (agency) | 1012 | -1.01 [-1.83, -0.18] ✱ | 0.0156 |
 | Qwen3.5-9B | E4-A − C3L (pull vs best push) | 1012 | -2.33 [-3.12, -1.58] ✱ | 0.0000 |
+| Gemma-4-31B | E4-AT − C3L (thinking pull vs best push) | 1012 | +0.86 [+0.50, +1.23] ✱ | 0.0000 |
+| Gemma-4-31B | C3L-T − C3L (thinking on static push) | 1012 | +0.38 [+0.03, +0.73] ✱ | 0.0324 |
+| Gemma-4-31B | E4-AT − C3L-T (thinking pull vs thinking push) | 1012 | +0.48 [+0.10, +0.86] ✱ | 0.0144 |
 
 ## Dictionary hard coverage (devtest analysis)
 

@@ -66,6 +66,21 @@
       "n": 1012,
       "chrfpp": 45.2,
       "comet": 0.8247
+    },
+    "Gemma-4-31B|C3L": {
+      "n": 1012,
+      "chrfpp": 50.72,
+      "comet": 0.8638
+    },
+    "Gemma-4-31B|C3L-T": {
+      "n": 1012,
+      "chrfpp": 51.11,
+      "comet": 0.8665
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 1012,
+      "chrfpp": 51.58,
+      "comet": 0.8673
     }
   },
   "behavior": {
@@ -210,6 +225,48 @@
       "think_chars_mean": null,
       "final_words_mean": 29.0,
       "finals_over_200w": 10
+    },
+    "Gemma-4-31B|C3L": {
+      "n": 1012,
+      "empty": 0,
+      "len_capped": 0,
+      "preamble": 1,
+      "avg_out_tok": 29,
+      "answered": 1012,
+      "final_words_mean": 22.8,
+      "finals_over_200w": 0
+    },
+    "Gemma-4-31B|C3L-T": {
+      "n": 1012,
+      "empty": 1,
+      "len_capped": 1,
+      "preamble": 1,
+      "avg_out_tok": 1111,
+      "answered": 1011,
+      "final_words_mean": 22.3,
+      "finals_over_200w": 0
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 1012,
+      "empty": 0,
+      "episodes_with_calls": 996,
+      "calls_mean": 7.1,
+      "rounds_mean": 3.7,
+      "finish": {
+        "final": 897,
+        "budget_forced": 115
+      },
+      "tool_mix_per_ep": {
+        "get_word_list": 0.98,
+        "get_gloss": 4.33,
+        "get_lemma": 0.76,
+        "get_near_matches": 0.35,
+        "get_features": 0.27,
+        "get_syntax": 0.36
+      },
+      "think_chars_mean": 7788,
+      "final_words_mean": 22.3,
+      "finals_over_200w": 0
     }
   },
   "contrasts": {
@@ -372,6 +429,30 @@
       "ci_lo": -3.12,
       "ci_hi": -1.58,
       "p": 0.0
+    },
+    "Gemma-4-31B|E4-AT−C3L": {
+      "desc": "E4-AT − C3L (thinking pull vs best push)",
+      "n": 1012,
+      "delta": 0.86,
+      "ci_lo": 0.5,
+      "ci_hi": 1.23,
+      "p": 0.0
+    },
+    "Gemma-4-31B|C3L-T−C3L": {
+      "desc": "C3L-T − C3L (thinking on static push)",
+      "n": 1012,
+      "delta": 0.38,
+      "ci_lo": 0.03,
+      "ci_hi": 0.73,
+      "p": 0.0324
+    },
+    "Gemma-4-31B|E4-AT−C3L-T": {
+      "desc": "E4-AT − C3L-T (thinking pull vs thinking push)",
+      "n": 1012,
+      "delta": 0.48,
+      "ci_lo": 0.1,
+      "ci_hi": 0.86,
+      "p": 0.0144
     }
   },
   "dictionary_coverage": {
