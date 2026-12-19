@@ -76,6 +76,22 @@ MODELS = [
 
 CONDITIONS = ["c0_baseline", "c3_dict_lemma"]  # C0 and C3L
 
+# Opt-in follow-up conditions accepted by run_exp5.py --conditions. C0S is a
+# SPECIAL_CONDITIONS entry in common/prompt_variants.py; kept out of CONDITIONS
+# so the default C0/C3L arm sweeps are unchanged. Its canonical file slug is
+# 'c0_strict' (see COND_SLUG).
+EXTRA_CONDITIONS = ["C0S", "c0_strict"]
+
+# Accepted condition token -> canonical results-filename slug.
+COND_SLUG = {
+    "c0_baseline": "c0_baseline",
+    "C0": "c0_baseline",
+    "c3_dict_lemma": "c3_dict_lemma",
+    "C3L": "c3_dict_lemma",
+    "c0_strict": "c0_strict",
+    "C0S": "c0_strict",
+}
+
 # Cells that already exist in earlier experiments (checkpoint resume + scorer
 # read them in place). Everything else is generated under RESULTS_DIR.
 REUSE = {
@@ -99,6 +115,12 @@ REUSE = {
         f"{E3}/gemma-4-31b-it_c0_baseline.results.jsonl",
     ("gemma-4-31b-it", "c3_dict_lemma", "greedy"):
         f"{E3}/gemma-4-31b-it_c3_dict_lemma.results.jsonl",
+    # C0-strict greedy cells (Exp3 C0S sweep; read in place by
+    # score_exp5_c0s_think.py; C0S-T is generated into RESULTS_DIR)
+    ("gemma-4-e4b-it", "c0_strict", "greedy"):
+        f"{E3}/gemma-4-e4b-it_c0_strict.results.jsonl",
+    ("gemma-4-31b-it", "c0_strict", "greedy"):
+        f"{E3}/gemma-4-31b-it_c0_strict.results.jsonl",
     # arm T C0 cells for Qwen — Exp2b thinking runs (recommended sampling)
     ("qwen3.5-9b", "c0_baseline", "thinkrec"):
         f"{E2B}/qwen3.5-9b_c0_baseline_think-recommended.results.jsonl",

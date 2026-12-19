@@ -21,6 +21,10 @@ Usage (vLLM env):
   # full run (all models, all arms; resumes via checkpoints)
   "$TMPDIR/vllm/bin/python" -u experiments/exp5_thinking_static/run_exp5.py \
       --phase translate
+  # C0S-T follow-up (zero-shot thinking with Rule 4; opt-in condition):
+  "$TMPDIR/vllm/bin/python" -u experiments/exp5_thinking_static/run_exp5.py \
+      --phase translate --models google/gemma-4-31b-it \
+      --arms thinkrec --conditions C0S
 """
 
 import argparse
@@ -39,8 +43,9 @@ from experiments.common.prompt_variants import (  # noqa: E402
     load_references,
 )
 from experiments.exp5_thinking_static.cells import (  # noqa: E402
-    ARMS, CONDITIONS, DEV_REF, FLORES_RESULTS_PATH, MODELS,
-    THINK_MARKER_BY_TAG, cell_path, thinking_stats,
+    ARMS, COND_SLUG, CONDITIONS, DEV_REF, EXTRA_CONDITIONS,
+    FLORES_RESULTS_PATH, MODELS, THINK_MARKER_BY_TAG, cell_path,
+    thinking_stats,
 )
 
 # Stop-rule gate inherited from Exp2b: below this answered rate a thinking
@@ -57,7 +62,7 @@ def parse_args():
     ap.add_argument("--arms", nargs="+", choices=list(ARMS),
                     default=list(ARMS))
     ap.add_argument("--conditions", nargs="+", default=CONDITIONS,
-                    choices=CONDITIONS)
+                    choices=CONDITIONS + EXTRA_CONDITIONS)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-model-len", type=int, default=24576)
     ap.add_argument("--gpu-mem-util", type=float, default=0.90)
@@ -93,7 +98,7 @@ def run_cells(args, model_id, tag, records, refs):
             enable_thinking, sampling, max_tokens = ARMS[arm]
             for cond_name in args.conditions:
                 cond = get_condition(cond_name)
-                path = cell_path(tag, cond_name, arm, args.limit)
+                path = cell_path(tag, COND_SLUG[cond_name], arm, args.limit)
                 completed = ckpt.load_completed(path)
                 todo = ckpt.pending_items(items, completed)
                 status = (f"[exp5] {model_id} {cond.cid} [{arm}]: "
@@ -146,7 +151,7 @@ def report(args):
         tag = tag_of(model_id)
         for arm in args.arms:
             for cond_name in args.conditions:
-                path = cell_path(tag, cond_name, arm, args.limit)
+                path = cell_path(tag, COND_SLUG[cond_name], arm, args.limit)
                 st = thinking_stats(path)
                 if not st["n"]:
                     print(f"[exp5] {model_id} {cond_name} [{arm}]: no data")
