@@ -1,0 +1,370 @@
+{
+  "n_boot": 10000,
+  "seed": 12345,
+  "cells": {
+    "Gemma-4-E4B": {
+      "C0S": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-e4b-it_c0_strict.results.jsonl",
+      "C3L": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-e4b-it_c3_dict_lemma.results.jsonl",
+      "C0S-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-e4b-it_c0_strict_thinkrec.results.jsonl",
+      "C3L-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-e4b-it_c3_dict_lemma_thinkrec.results.jsonl",
+      "E4-A": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-a.results.jsonl",
+      "E4-AT": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-e4b-it_e4-at.results.jsonl"
+    },
+    "Gemma-4-31B": {
+      "C0S": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-31b-it_c0_strict.results.jsonl",
+      "C3L": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp3_cross_family/results/gemma-4-31b-it_c3_dict_lemma.results.jsonl",
+      "C0S-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-31b-it_c0_strict_thinkrec.results.jsonl",
+      "C3L-T": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/results/gemma-4-31b-it_c3_dict_lemma_thinkrec.results.jsonl",
+      "E4-A": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-31b-it_e4-a.results.jsonl",
+      "E4-AT": "/home/hpc/b279bb/b279bb29/uyghur-llm-mt/experiments/exp5_thinking_static/../exp4_agentic_retrieval/results/gemma-4-31b-it_e4-at.results.jsonl"
+    }
+  },
+  "scores": {
+    "Gemma-4-E4B|C0S": {
+      "chrfpp": 41.94,
+      "comet": 0.8043
+    },
+    "Gemma-4-E4B|C0S-T": {
+      "chrfpp": 42.34,
+      "comet": 0.8064
+    },
+    "Gemma-4-E4B|C3L": {
+      "chrfpp": 42.86,
+      "comet": 0.8078
+    },
+    "Gemma-4-E4B|C3L-T": {
+      "chrfpp": 42.29,
+      "comet": 0.808
+    },
+    "Gemma-4-E4B|E4-A": {
+      "chrfpp": 38.12,
+      "comet": 0.7731
+    },
+    "Gemma-4-E4B|E4-AT": {
+      "chrfpp": 41.34,
+      "comet": 0.7926
+    },
+    "Gemma-4-31B|C0S": {
+      "chrfpp": 50.96,
+      "comet": 0.8622
+    },
+    "Gemma-4-31B|C0S-T": {
+      "chrfpp": 52.59,
+      "comet": 0.8715
+    },
+    "Gemma-4-31B|C3L": {
+      "chrfpp": 51.17,
+      "comet": 0.8648
+    },
+    "Gemma-4-31B|C3L-T": {
+      "chrfpp": 51.76,
+      "comet": 0.868
+    },
+    "Gemma-4-31B|E4-A": {
+      "chrfpp": 50.81,
+      "comet": 0.8606
+    },
+    "Gemma-4-31B|E4-AT": {
+      "chrfpp": 52.28,
+      "comet": 0.8688
+    }
+  },
+  "contrasts": {
+    "Gemma-4-E4B|C0S-T − C0S (thinking on zero-shot strict)": {
+      "delta": 0.4,
+      "ci_lo": -0.07,
+      "ci_hi": 0.86,
+      "p": 0.0966
+    },
+    "Gemma-4-E4B|C3L-T − C0S-T (gloss push under thinking)": {
+      "delta": -0.05,
+      "ci_lo": -0.55,
+      "ci_hi": 0.46,
+      "p": 0.8654
+    },
+    "Gemma-4-E4B|C3L-T − C3L (thinking on the lean push)": {
+      "delta": -0.56,
+      "ci_lo": -0.99,
+      "ci_hi": -0.14,
+      "p": 0.0096
+    },
+    "Gemma-4-E4B|E4-AT − C0S-T (thinking agent vs thinking baseline)": {
+      "delta": -1.0,
+      "ci_lo": -1.49,
+      "ci_hi": -0.52,
+      "p": 0.0002
+    },
+    "Gemma-4-E4B|E4-AT − C3L-T (thinking pull vs thinking push)": {
+      "delta": -0.96,
+      "ci_lo": -1.39,
+      "ci_hi": -0.52,
+      "p": 0.0002
+    },
+    "Gemma-4-31B|C0S-T − C0S (thinking on zero-shot strict)": {
+      "delta": 1.63,
+      "ci_lo": 1.2,
+      "ci_hi": 2.04,
+      "p": 0.0
+    },
+    "Gemma-4-31B|C3L-T − C0S-T (gloss push under thinking)": {
+      "delta": -0.82,
+      "ci_lo": -1.27,
+      "ci_hi": -0.37,
+      "p": 0.0006
+    },
+    "Gemma-4-31B|C3L-T − C3L (thinking on the lean push)": {
+      "delta": 0.59,
+      "ci_lo": 0.21,
+      "ci_hi": 0.98,
+      "p": 0.0034
+    },
+    "Gemma-4-31B|E4-AT − C0S-T (thinking agent vs thinking baseline)": {
+      "delta": -0.3,
+      "ci_lo": -0.8,
+      "ci_hi": 0.15,
+      "p": 0.2064
+    },
+    "Gemma-4-31B|E4-AT − C3L-T (thinking pull vs thinking push)": {
+      "delta": 0.52,
+      "ci_lo": 0.06,
+      "ci_hi": 0.96,
+      "p": 0.0296
+    }
+  },
+  "did": {
+    "Gemma-4-E4B": {
+      "label": "DID [C3L-T−C0S-T]−[C3L−C0S] (clean thinking×gloss interaction)",
+      "delta": -0.96,
+      "ci_lo": -1.53,
+      "ci_hi": -0.38,
+      "p": 0.0014
+    },
+    "Gemma-4-31B": {
+      "label": "DID [C3L-T−C0S-T]−[C3L−C0S] (clean thinking×gloss interaction)",
+      "delta": -1.04,
+      "ci_lo": -1.53,
+      "ci_hi": -0.53,
+      "p": 0.0002
+    }
+  },
+  "diagnostics": {
+    "Gemma-4-E4B|C0S": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-E4B|C0S-T": {
+      "n": 997,
+      "answered": 994,
+      "answered_rate": 0.997,
+      "length_capped": 0,
+      "looping_reasoning": 0,
+      "looping_answer": 0,
+      "reasoning_chars_source": "reasoning",
+      "reasoning_chars_mean": 1566,
+      "reasoning_chars_p50": 1678,
+      "reasoning_chars_p95": 2689.3,
+      "reasoning_chars_max": 4053,
+      "finals_over_200w": 0,
+      "multiline_finals": 1,
+      "meta_answers": 1
+    },
+    "Gemma-4-E4B|C3L": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-E4B|C3L-T": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": 0,
+      "looping_answer": 0,
+      "reasoning_chars_source": "reasoning",
+      "reasoning_chars_mean": 2842,
+      "reasoning_chars_p50": 2850,
+      "reasoning_chars_p95": 3890.2,
+      "reasoning_chars_max": 6650,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-E4B|E4-A": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 17,
+      "multiline_finals": 42,
+      "meta_answers": 42
+    },
+    "Gemma-4-E4B|E4-AT": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": "think_chars",
+      "reasoning_chars_mean": 8263,
+      "reasoning_chars_p50": 7781,
+      "reasoning_chars_p95": 14565.8,
+      "reasoning_chars_max": 18605,
+      "finals_over_200w": 0,
+      "multiline_finals": 3,
+      "meta_answers": 3
+    },
+    "Gemma-4-31B|C0S": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-31B|C0S-T": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": 12,
+      "looping_answer": 0,
+      "reasoning_chars_source": "reasoning",
+      "reasoning_chars_mean": 2644,
+      "reasoning_chars_p50": 2199,
+      "reasoning_chars_p95": 5090.8,
+      "reasoning_chars_max": 24127,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-31B|C3L": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 0,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-31B|C3L-T": {
+      "n": 997,
+      "answered": 995,
+      "answered_rate": 0.998,
+      "length_capped": 2,
+      "looping_reasoning": 6,
+      "looping_answer": 0,
+      "reasoning_chars_source": "reasoning",
+      "reasoning_chars_mean": 3181,
+      "reasoning_chars_p50": 2802,
+      "reasoning_chars_p95": 6052.8,
+      "reasoning_chars_max": 21048,
+      "finals_over_200w": 0,
+      "multiline_finals": 0,
+      "meta_answers": 0
+    },
+    "Gemma-4-31B|E4-A": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 1,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": null,
+      "reasoning_chars_mean": null,
+      "reasoning_chars_p50": null,
+      "reasoning_chars_p95": null,
+      "reasoning_chars_max": null,
+      "finals_over_200w": 1,
+      "multiline_finals": 19,
+      "meta_answers": 19
+    },
+    "Gemma-4-31B|E4-AT": {
+      "n": 997,
+      "answered": 997,
+      "answered_rate": 1.0,
+      "length_capped": 25,
+      "looping_reasoning": null,
+      "looping_answer": 0,
+      "reasoning_chars_source": "think_chars",
+      "reasoning_chars_mean": 7541,
+      "reasoning_chars_p50": 6448,
+      "reasoning_chars_p95": 16489.4,
+      "reasoning_chars_max": 30506,
+      "finals_over_200w": 0,
+      "multiline_finals": 4,
+      "meta_answers": 4
+    }
+  },
+  "gloss_citations_answered": {
+    "Gemma-4-E4B|C0S-T": {
+      "answered_episodes_with_reasoning": 994,
+      "citation_rate": 0.887,
+      "distinct_citations_mean": 4.0,
+      "cited_and_in_translation": 0.865
+    },
+    "Gemma-4-E4B|C3L-T": {
+      "answered_episodes_with_reasoning": 997,
+      "citation_rate": 0.995,
+      "distinct_citations_mean": 7.6,
+      "cited_and_in_translation": 0.925
+    },
+    "Gemma-4-31B|C0S-T": {
+      "answered_episodes_with_reasoning": 997,
+      "citation_rate": 0.991,
+      "distinct_citations_mean": 6.9,
+      "cited_and_in_translation": 0.867
+    },
+    "Gemma-4-31B|C3L-T": {
+      "answered_episodes_with_reasoning": 995,
+      "citation_rate": 0.999,
+      "distinct_citations_mean": 10.5,
+      "cited_and_in_translation": 0.892
+    }
+  }
+}
